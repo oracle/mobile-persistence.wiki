@@ -22,4 +22,4 @@ These instructions assume you already installed JDeveloper 12.1.3 with the Oracl
 * Click **Next** and **Finish** and click **Yes** in the **Confirm Exit** dialog to restart JDeveloper.
 * After JDeveloper has restarted the A-Team Mobile Accelerator read-me file should appear and you are ready to go!
 
-For instructions on getting started, see this [A-Team chronicles article](http://www.ateam-oracle.com/getting-started-with-the-a-team-mobile-persistence-accelerator/).
+For further instructions on getting started and documentation links, see this [A-Team chronicles article](http://www.ateam-oracle.com/getting-started-with-the-a-team-mobile-persistence-accelerator/).
