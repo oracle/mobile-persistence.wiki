@@ -1,1 +1,2 @@
 # Getting Started
+For instructions on getting started and documentation links, see this [A-Team chronicles article](http://www.ateam-oracle.com/getting-started-with-the-a-team-mobile-persistence-accelerator/).
