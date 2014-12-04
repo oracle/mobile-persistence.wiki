@@ -14,5 +14,3 @@ These instructions assume you already installed JDeveloper 12.1.3 with the Oracl
 * Use the **Browse..** button to select the install zip file ateam-mobile-persistence.12.1.3.0.53-install.zip you just created.
 * Click **Next** and **Finish** and click **Yes** in the **Confirm Exit** dialog to restart JDeveloper.
 * After JDeveloper has restarted the A-Team Mobile Accelerator read-me file should appear and you are ready to go!
-
-For further instructions on getting started and documentation links, see this [A-Team chronicles article](http://www.ateam-oracle.com/getting-started-with-the-a-team-mobile-persistence-accelerator/).
