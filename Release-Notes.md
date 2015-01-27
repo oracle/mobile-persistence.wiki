@@ -4,7 +4,7 @@ January 2015
 
 ## Compatibility
 This release has been tested with Oracle MAF release 2.1. It will NOT work with MAF 2.0.
-For compatibility of Oracle MAF with Android and iOS and XCode versions, check the [Oracle Mobile Application Framework Certification Matrix](http://www.oracle.com/technetwork/developer-tools/maf/documentation/mafcertification-2218073.html). 
+For compatibility of Oracle MAF with Android and iOS and XCode versions, check the [Oracle Mobile Application Framework Certification Matrix](http://www.oracle.com/technetwork/developer-tools/maf/documentation/maf210certmatrix-2407600.html). 
 
 ## Migrating a MAF 2.0 Application
 If you want to migrate an existing MAF 2.0 project that used a previous MAF 2.0 build of the A-Team Mobile Persistence Accelerator (AMPA), then follow these steps:
