@@ -6,6 +6,13 @@ January 2015
 This release has been tested with Oracle MAF release 2.1. It will NOT work with MAF 2.0.
 For compatibility of Oracle MAF with Android and iOS and XCode versions, check the [Oracle Mobile Application Framework Certification Matrix](http://www.oracle.com/technetwork/developer-tools/maf/documentation/mafcertification-2218073.html). 
 
+## Migrating from previous AMPA release for MAF 2.0
+If you want to migrate an existing MAF 2.0 project that used a previous MAF 2.0 build of the A-Team Mobile Persistence Accelerator (AMPA), then follow these steps:
+* Open your project in JDeveloper instance with MAF 2.1 installed. You will be prompted to migrate the project to MAF 2.1. 
+* Perform additional MAF 2.1 migration steps if needed. Check out the section [Migrating Your Application to MAF 2.1.0](http://docs.oracle.com/middleware/maf210/mobile/install/mafig_migrate.htm#MAFIG112) in the MAF installation guide for more information.
+* Add library "A-Team Mobile Persistence Runtime MAF 2.0" to both the ApplicationController and ViewController projects.
+* Replace the application-level DataSynchFeature.jar library with DataSynchFeatureMAF20.jar. You can do this through the JDeveloper menu: Application -> Application Properties -> Libraries and Classpath. Both jar files are located in the same directory: jdev_home/jdev/extensions/oracle.mobile.persistence
+  
 ## Bug Fixes and Enhancements
 Component | Description | Fixed In
 --- | --- | ---
