@@ -11,7 +11,7 @@ If you want to migrate an existing MAF 2.0 project that used a previous MAF 2.0 
 * Open your project in JDeveloper instance with MAF 2.1 installed. You will be prompted to migrate the project to MAF 2.1. 
 * Perform additional MAF 2.1 migration steps if needed. Check out the section [Migrating Your Application to MAF 2.1.0](http://docs.oracle.com/middleware/maf210/mobile/install/mafig_migrate.htm#MAFIG112) in the MAF installation guide for more information.
 * Add library "A-Team Mobile Persistence Runtime MAF 2.0" to both the ApplicationController and ViewController projects.
-* Replace the application-level DataSynchFeature.jar library with DataSynchFeatureMAF20.jar. You can do this through the JDeveloper menu: Application -> Application Properties -> Libraries and Classpath. Both jar files are located in the same directory: jdev_home/jdev/extensions/oracle.mobile.persistence
+* Replace the application-level `DataSynchFeature.jar` library with DataSynchFeatureMAF20.jar. You can do this through the JDeveloper menu: Application -> Application Properties -> Libraries and Classpath. Both jar files are located in the same directory: jdev_home/jdev/extensions/oracle.mobile.persistence
 
 With these steps you will be able to run your application using MAF 2.1 and AMPA 12.1.3.1.x. However, take note of the following:
 * the "A-Team Mobile Persistence Runtime" library contains new packages oracle.ateam.sample.mobile.v2.persistence and  oracle.ateam.sample.mobile.v2.security. These new packages contain all the new classes that use JDK 1.8 constructs like generics and lambdas. The names of the classes are the same as in the old oracle.ateam.sample.mobile.persistence and  oracle.ateam.sample.mobile.security packages, so to avoid confusion when creating new MAF 2.1 projects from scratch, these old packages are not included. That's why you have added the "A-Team Mobile Persistence Runtime MAF 2.0" library above. This library only contains the old oracle.ateam.sample.mobile.persistence and  oracle.ateam.sample.mobile.security packages that use JDK 1.4 coding style. **You should not mix and match classes from the old and the new (v2) packages**, this will cause errors and unexpected behavior.    
@@ -23,7 +23,7 @@ Component | Description | Fixed In
 --- | --- | ---
 Designtime | UI Generator should add refresh icon that spins when data is read/written in background  | 12.1.3.1.20
 Runtime | Add support for boolean flag that indicates whether a background task is running | 12.1.3.1.20
-Runtime | Leverage Java 8: Use Generics and types lists instead of arrays for entity lists | 12.1.3.1.20
+Runtime | Leverage Java 8: Use Generics and typed lists instead of arrays for entity lists | 12.1.3.1.20
 Designtime | Provide code insight support for persistence mappping XML | 12.1.3.1.20
 Designtime | Provide XML Schema for persistence mappping XML | 12.1.3.1.20
 Designtime | Make business object wizards re-entrant | 12.1.3.1.20
