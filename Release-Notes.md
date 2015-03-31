@@ -35,3 +35,4 @@ Runtime| UI does not refresh correctly when form layout is used | 12.1.3.2.30
 Runtime| Add support for executing getCanonical in background | 12.1.3.2.30
 Runtime| Local child rows should be deleted when findAllInParent method has property deleteLocalRows set to true | 12.1.3.2.30
 Runtime| Add ability to show web service call duration in a popup for easier performance testing | 12.1.3.2.30
+Runtime| FindAllInParent resource should be executed in background by default | 12.1.3.2.30
