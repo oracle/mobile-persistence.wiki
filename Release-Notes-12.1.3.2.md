@@ -57,7 +57,7 @@ There are no migration steps involved when you start using AMPA 12.1.3.2 with ex
       `<methods/>`
    `</classMappingDescriptor>`
 
-* Set property `logWebServiceCalls `on root element `mobileObjectPersistence `to true.
+* In the same persistence-mapping.xml file, set property `logWebServiceCalls `on root element `mobileObjectPersistence `to true.
   
 ## All Bug Fixes and Enhancements in This Release
 Component | Description | Fixed In
