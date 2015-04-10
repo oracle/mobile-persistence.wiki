@@ -18,6 +18,42 @@ If you are only interested in the REST call response time, you can set property 
 
 ## Migrating AMPA 12.1.3.1 applications to 12.1.3.2
 There are no migration steps involved when you start using AMPA 12.1.3.2 with existing MAF apps that have been developed with AMPA 12.1.3.1. However, if you want to leverage the new feature to log REST calls, you need to do the following:
+* Add the following snippet to your SQL DDLfile, located in META-INF folder of your ApplicationController project:
+`CREATE TABLE WEB_SERVICE_CALL `
+`(`
+      `ID NUMERIC  NOT NULL,`
+      `CONNECTION VARCHAR ,`
+      `REQUEST VARCHAR ,`
+      `METHOD VARCHAR ,`
+      `REQUEST_HEADERS VARCHAR ,`
+      `DURATION NUMERIC ,`
+      `REQUEST_PAYLOAD VARCHAR ,`
+      `RESPONSE_PAYLOAD VARCHAR ,`
+      `ERROR_MESSAGE VARCHAR ,`
+      `TIMESTAMP DATE ,`
+    `CONSTRAINT WEB_SERVICE_CALL_PK PRIMARY KEY(ID)`
+`);`
+* Add the following snippet to your persistence-mapping.xml file, located in META-INF folder of your ApplicationController project:
+`   <classMappingDescriptor className="oracle.ateam.sample.mobile.logging.WebServiceCall" persisted="true" orderBy="TIMESTAMP desc">`
+      `<crudServiceClass className="oracle.ateam.sample.mobile.logging.WebServiceCallService" autoIncrementPrimaryKey="true" localPersistenceManager="oracle.ateam.sample.mobile.v2.persistence.manager.DBPersistenceManager" remoteReadInBackground="false" remoteWriteInBackground="false" showWebServiceInvocationErrors="false" autoQuery="true" enableOfflineTransactions="false"/>`
+      `<table name="WEB_SERVICE_CALL">`
+         `<primaryKeyColumn name="ID"/>`
+      `</table>`
+      `<attributeMappings>`
+         `<directMapping attributeName="id" payloadAttributeName="id" columnName="ID" columnDataType="NUMERIC" required="true" persisted="true" javaType="java.lang.Integer" keyAttribute="true"/>`
+         `<directMapping attributeName="connection" payloadAttributeName="connection" columnName="CONNECTION" columnDataType="VARCHAR" required="false" persisted="true" javaType="java.lang.String" keyAttribute="false"/>`
+         `<directMapping attributeName="request" payloadAttributeName="request" columnName="REQUEST" columnDataType="VARCHAR" required="false" persisted="true" javaType="java.lang.String" keyAttribute="false"/>`
+         `<directMapping attributeName="method" payloadAttributeName="method" columnName="METHOD" columnDataType="VARCHAR" required="false" persisted="true" javaType="java.lang.String" keyAttribute="false"/>`
+         `<directMapping attributeName="requestHeaders" payloadAttributeName="requestHeaders" columnName="REQUEST_HEADERS" columnDataType="VARCHAR" required="false" persisted="true" javaType="java.lang.String" keyAttribute="false"/>`
+         `<directMapping attributeName="duration" payloadAttributeName="duration" columnName="DURATION" columnDataType="NUMERIC" required="false" persisted="true" javaType="java.lang.Integer" keyAttribute="false"/>`
+         `<directMapping attributeName="requestPayload" payloadAttributeName="requestPayload" columnName="REQUEST_PAYLOAD" columnDataType="VARCHAR" required="false" persisted="true" javaType="java.lang.String" keyAttribute="false"/>`
+         `<directMapping attributeName="responsePayload" payloadAttributeName="responsePayload" columnName="RESPONSE_PAYLOAD" columnDataType="VARCHAR" required="false" persisted="true" javaType="java.lang.String" keyAttribute="false"/>`
+         `<directMapping attributeName="errorMessage" payloadAttributeName="errorMessage" columnName="ERROR_MESSAGE" columnDataType="VARCHAR" required="false" persisted="true" javaType="java.lang.String" keyAttribute="false"/>`
+         `<directMapping attributeName="timestamp" payloadAttributeName="timestamp" columnName="TIMESTAMP" columnDataType="DATE" required="false" persisted="true" javaType="java.util.Date" keyAttribute="false"/>`
+      `</attributeMappings>`
+      `<methods/>`
+   `</classMappingDescriptor>`
+* Set property `logWebServiceCalls `on root element `mobileObjectPersistence `to true.
   
 ## All Bug Fixes and Enhancements in This Release
 Component | Description | Fixed In
