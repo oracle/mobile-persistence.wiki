@@ -20,6 +20,21 @@ If you are only interested in the REST call response time, you can set property 
 There are no migration steps involved when you start using AMPA 12.1.3.2 with existing MAF apps that have been developed with AMPA 12.1.3.1. However, if you want to leverage the new feature to log REST calls, you need to do the following:
 * Add the following snippet to your SQL DDLfile, located in META-INF folder of your ApplicationController project:
 
+`CREATE TABLE WEB_SERVICE_CALL `
+`(`
+      `ID NUMERIC  NOT NULL,`
+      `CONNECTION VARCHAR ,`
+      `REQUEST VARCHAR ,`
+      `METHOD VARCHAR ,`
+      `REQUEST_HEADERS VARCHAR ,`
+      `DURATION NUMERIC ,`
+      `REQUEST_PAYLOAD VARCHAR ,`
+      `RESPONSE_PAYLOAD VARCHAR ,`
+      `ERROR_MESSAGE VARCHAR ,`
+      `TIMESTAMP DATE ,`
+    `CONSTRAINT WEB_SERVICE_CALL_PK PRIMARY KEY(ID)`
+`);`
+
 * Add the following snippet to your persistence-mapping.xml file, located in META-INF folder of your ApplicationController project:
 
 `   <classMappingDescriptor className="oracle.ateam.sample.mobile.logging.WebServiceCall" persisted="true" orderBy="TIMESTAMP desc">`
