@@ -62,6 +62,7 @@ There are no migration steps involved when you start using AMPA 12.1.3.2 with ex
 ## All Bug Fixes and Enhancements in This Release
 Component | Description | Fixed In
 --- | --- | ---
+Runtime | Saving parent entity with new child entities twice causes primary key exists error | 12.1.3.2.30
 Designtime | Cannot set sort order / date format on child data objects without service class  | 12.1.3.2.30
 Designtime | Add option to REST wizard to specify getCanonical triggering attribute  | 12.1.3.2.30
 Designtime | Cannot set sort order / date format on child data objects without service class  | 12.1.3.2.30
