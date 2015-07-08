@@ -12,18 +12,9 @@ This is mainly a bug fix release, see list below for issues fixed.
 ## All Bug Fixes and Enhancements in This Release
 Component | Description | Fixed In
 --- | --- | ---
-Runtime | Saving parent entity with new child entities twice causes primary key exists error | 12.1.3.2.32
-Designtime | Cannot set sort order / date format on child data objects without service class  | 12.1.3.2.30
-Designtime | Add option to REST wizard to specify getCanonical triggering attribute  | 12.1.3.2.30
-Designtime | Cannot set sort order / date format on child data objects without service class  | 12.1.3.2.30
-Designtime | There is no check whether data Object and attribute names are valid in Java | 12.1.3.2.30
-Designtime | Add ability to merge multiple "discovery" resources in one data object | 12.1.3.2.30
-Designtime | Value provider not set correctly for existing findInParent resource parameters | 12.1.3.2.30
-Designtime | Add support defining custom resources | 12.1.3.2.30
-Runtime| Time component is lost with datetime attributes | 12.1.3.2.30
-Designtime | Add ability to set dateFormat at attribute level | 12.1.3.2.30
-Runtime| UI does not refresh correctly when form layout is used | 12.1.3.2.30
-Runtime| Add support for executing getCanonical in background | 12.1.3.2.30
-Runtime| Local child rows should be deleted when findAllInParent method has property deleteLocalRows set to true | 12.1.3.2.30
-Runtime| Add ability to show web service call duration in a popup for easier performance testing | 12.1.3.2.30
-Runtime| FindAllInParent resource should be executed in background by default | 12.1.3.2.30
+Designtime | accessorMethod property no longer required for one-to-many relation in persistence-mapping.xml | 12.1.3.2.32
+Designtime | Rest wizard hangs after defining recursive parent-child real on data object  | 12.1.3.2.32
+Designtime | added support for MCS start/end session events and easy way to register custom events  | 12.1.3.2.32
+Runtime | Fixed NPE in EntityCache, causing removal of an entity to fail  | 12.1.3.2.32
+Runtime | EntityCRUDService: reset on new entity now removes entity from list | 12.1.3.2.32
+Runtime | Child list was not correctly refreshed when included in parent payload | 12.1.3.2.32
