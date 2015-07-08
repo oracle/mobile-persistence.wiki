@@ -1,4 +1,4 @@
-# A-Team Mobile Persistence Accelerator 12.1.3.2 - Release Notes
+# A-Team Mobile Persistence Accelerator 12.1.3.2.1 - Release Notes
 Release: 12.1.3.2.32  
 July 2015
 
