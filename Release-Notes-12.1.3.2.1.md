@@ -12,8 +12,9 @@ This is mainly a bug fix release, see list below for issues fixed.
 ## All Bug Fixes and Enhancements in This Release
 Component | Description | Fixed In
 --- | --- | ---
+Runtime | Pending data sync actions on same entity instance are now merged | 12.1.3.2.32
 Designtime | accessorMethod property no longer required for one-to-many relation in persistence-mapping.xml | 12.1.3.2.32
-Designtime | Rest wizard hangs after defining recursive parent-child real on data object  | 12.1.3.2.32
+Designtime | Rest wizard hangs after defining recursive parent-child relation on data object  | 12.1.3.2.32
 Designtime | added support for MCS start/end session events and easy way to register custom events  | 12.1.3.2.32
 Runtime | Fixed NPE in EntityCache, causing removal of an entity to fail  | 12.1.3.2.32
 Runtime | EntityCRUDService: reset on new entity now removes entity from list | 12.1.3.2.32
