@@ -7,7 +7,7 @@ This release has been tested with Oracle MAF releases 2.2.1 and 2.2.2 It will NO
 For compatibility of Oracle MAF with Android and iOS and XCode versions, check the [Oracle Mobile Application Framework Certification Matrix](http://www.oracle.com/technetwork/developer-tools/maf/documentation/maf222certmatrix-2879089.html). 
 
 ## Main New Features
-* **MCS Analytics in Offline Mode**: You can register MCS analytics events in offline mode, AMPA will batch them up and sync them when you are online again.
+* **Support for MCS Analytics in Offline Mode**: You can register MCS analytics events in offline mode, AMPA will batch them up and sync them when you are online again.
 * **Support for MCS Storage**: AMPA now provides easy read and write access to MCS storage collections, including offline support, you can add or modify files in an MCS storage collection while offline, the files will be synced later when you are online again.  
 * **Support for MCS Device registration**: you can register or unregister a device with MCS push notifications service using a simple Java method call. 
 * **Support for parallel REST calls**: Background REST calls were executed sequentially to prevent multiple background threads writing REST results to SQLite DB. The code has now been re-organized to allow the REST calls to be executed in paralel while the DB write actions are still done sequentially. This behavior can be controlled using the new property `enable.parallel.rest.calls` in `mobile-persistence-config.properties`.
