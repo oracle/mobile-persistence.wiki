@@ -22,9 +22,11 @@ The model/persistence layer contains Java classes and associated files that repr
 The _AMPA Business Objects from Rest Service_ wizard will generate all of the above artefacts for you.
 
 ##Create User Interface Layer
-You will typically create a bean data control for each service class in the model layer, so you can build your MAF AMX pages in a visual way using drag and drop from the data control palette in JDeveloper.
-For quick testing of your model/persistence layer and/or user prototyping you can also use the AMPA MAF User Interface Generator which auto-generates a complete MAF feature including taskflow, amx pages and data bindings (page definitions).
-UI logic is typically coded in managed beans, however put as much logic as possible in the model layer, this will make development faster, and your code will be easier to understand and maintain.
+You will typically create a bean data control for each service class in the model layer, so you can build your MAF AMX pages in a visual way using drag and drop from the data control palette in JDeveloper. In other words, building the UI layer is no different when using AMPA, the only difference is that you get a very powerful data control "for free". 
+However, for quick testing of your model/persistence layer and/or user prototyping you can also use the AMPA MAF User Interface Generator which auto-generates a complete MAF feature including taskflow, amx pages and data bindings (page definitions). 
+
+UI logic is typically coded in managed beans, however put as much logic as possible in the model layer, this will make development faster, and your code will be easier to understand and maintain. We have seen many examples of extensive Java coding in managed beans, with programmatic invocation of binding operations defined in the page definition, or programmatic evaluation of binding expressions which often is not needed. 
+While MAF development follows a Model-View-Controller architecture, the Model layer of a MAF application is never reused with another view technology, so be pragmatic, a tighter coupling with some UI logic in the entity or service class is really not a problem, it will make your life much easier!   
 
  
  
