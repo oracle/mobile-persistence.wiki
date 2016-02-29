@@ -1,7 +1,7 @@
 * [[Overview of Development Process|DevelopmentProcess]]
 * [[Creating the Model and Persistence Layer|PersistenceLayer]]
    * [[Understanding the AMPA Runtime Architecture | RuntimeArchitecture]] 
-   * [[Running the Business Objects from REST Service Wizard|RestWizard]] 
+   * [[Running the Business Objects from REST Service Wizard]] 
    * [[Handling REST Service Response|RestResponse]] 
    * [[Changing Persistence Mappings |EditPersistenceMappings]] 
    * [[Generation of Primary Key Values |PKGeneration]] 
