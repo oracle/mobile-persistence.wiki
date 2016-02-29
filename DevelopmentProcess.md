@@ -12,8 +12,7 @@ Even when your backend application API's are exposed through RESTful services, i
 * Application performance will be because the amount of REST calls is minimized based on the screen design, and because only the data that is really needed for each screen is sent over the wire
 * Application CPU usage will be lower (and battery life will be longer) as no complex processing is needed on the device, this is all delegated to the mobile backend layer.
 
-There are various ways to create a mobile backend, Oracle's Mobile Cloud Service (MCS) is the most comprehensive solution,  
-Oracle Service Bus (OSB) can also be used to create mobile-optimized API's that are hosted on-premise.
+There are various ways to create a mobile backend, Oracle's Mobile Cloud Service (MCS) is the most comprehensive solution, including services for analytics, push notifications, file storage and security. Oracle Service Bus (OSB) can also be used to create mobile-optimized API's that are hosted on-premise.
 Oracle A-Team has written article series on creating such API's for both MCS and OSB:
 * [Creating a Mobile-Optimized REST API Using Oracle Mobile Cloud Service](http://www.ateam-oracle.com/creating-a-mobile-optimized-rest-api-using-oracle-mobile-cloud-service-part-1-api-design/)
 * [Creating a Mobile-Optimized REST API Using Oracle Service Bus](http://www.ateam-oracle.com/creating-a-mobile-optimized-rest-api-using-oracle-service-bus-part-1/)
