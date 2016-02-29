@@ -17,5 +17,14 @@ Oracle A-Team has written article series on creating such API's for both MCS and
 * [Creating a Mobile-Optimized REST API Using Oracle Mobile Cloud Service](http://www.ateam-oracle.com/creating-a-mobile-optimized-rest-api-using-oracle-mobile-cloud-service-part-1-api-design/)
 * [Creating a Mobile-Optimized REST API Using Oracle Service Bus](http://www.ateam-oracle.com/creating-a-mobile-optimized-rest-api-using-oracle-service-bus-part-1/)
 
+## Create Model/Persistence Layer
+The model/persistence layer contains Java classes and associated files that represent the data model of your application. It contains the SQLite database which stores all data for offline usage, and two types of Java classes: data objects (aka as entities) that hold the data coming from the SQLIte database and/or the REST resources, and service classes that are used to perform CRUD actions and other custom actions that operate on these data objects. Finally, it contains the object-relation mapping information: how do database tables and their columns map to entity classes and their attributes, and how entity classes and attributes map to attributes in the REST resource response payload.
+The _AMPA Business Objects from Rest Service_ wizard will generate all of the above artefacts for you.
 
+##Create User Interface Layer
+You will typically create a bean data control for each service class in the model layer, so you can build your MAF AMX pages in a visual way using drag and drop from the data control palette in JDeveloper.
+For quick testing of your model/persistence layer and/or user prototyping you can also use the AMPA MAF User Interface Generator which auto-generates a complete MAF feature including taskflow, amx pages and data bindings (page definitions).
+UI logic is typically coded in managed beans, however put as much logic as possible in the model layer, this will make development faster, and your code will be easier to understand and maintain.
+
+ 
  
