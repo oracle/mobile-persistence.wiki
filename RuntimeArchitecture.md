@@ -1,7 +1,7 @@
 # Understanding the AMPA Runtime Persistence Architecture
 
 The following diagram shows the runtime architecture of AMPA:
-
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/development/Projects/Framework/DesignTime/icons/ic_action_about.png)
 
 
 We identify two types of classes in this layer:
