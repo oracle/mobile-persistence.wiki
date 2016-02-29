@@ -1,6 +1,6 @@
 # Understanding the AMPA Runtime Persistence Architecture
 
-The following diagram shows the runtime architecture of AMPA:
+The following diagram shows the runtime persistence architecture of AMPA:
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/RuntimeArch.png)
 
