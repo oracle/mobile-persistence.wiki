@@ -2,7 +2,7 @@
 
 The following diagram shows the runtime architecture of AMPA:
 
-![](https://raw.githubusercontent.com/oracle/mobile-persistence/development/Projects/Framework/DesignTime/icons/ic_action_about.png)
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/RuntimeArch.png)
 
 We identify two types of classes in this layer:
 - data object classes or entities
