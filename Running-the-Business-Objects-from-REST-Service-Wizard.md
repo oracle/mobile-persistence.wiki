@@ -1,40 +1,64 @@
+# Running the Business Objects from REST Web Service Wizard 
 The Business Objects from REST Web Service wizard will generate a complete model and persistence layer with all the required artefacts as described in the section.
 
 First create a new application in JDeveloper using the Mobile Application Framework template if you haven't done this yet.
 
 To start the wizard, choose _File -> New..._ from the JDeveloper menu, and then select the _Mobile Application Framework_ category under _Business Tier_. Note that this category and the associated wizard options only show up once you have installed the AMPA extension in JDeveloper.
 
-WizardLaunch
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/WizardLaunch.png)
 
-After clicking Next on the welcome page we get a page with a security warning:
+After clicking _Next_ on the welcome page we get a page with a security warning:
 
-SecurityWarning
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step2.png)
 
 Be aware that by running this wizard you create a mobile application that stores potentially sensitive data on the mobile device. If the device is lost or stolen, this data might fall into hands of people who might abuse it. Although all data is stored encrypted in the on-device SQLite database, you might want to exclude specific data objects, or individual attributes from on-device storage. This can be done by unchecking the _Persist_ checkbox as we will see in subsequent wizard pages.
+
+## Specifying the REST Connection
 On the next page we can specify the REST connection:
 
-Step3
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step3.png)
 
 We click the plus icon and specify the name of the connection and the URL endpoint.
 
-Step3a
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step3a.png)
 
-It is convenient to specify as much as possible of the REST resource URL as endpoint. In other words, the part of the URL that is the same for all resources we want to consume should be entered here. This saves you typing on subsequent wizard pages. Note that clicking the _Test Connection_ button typically does not work here as we specified an incomplete URL. Make sure as well that your endpoint does not end with a slash (the wizard will check this before allowing you to go to the next page). If your REST resources are secured you also need to enter the authentication information in the respective fields.
-If you are connecting to Oracle's Mobile Cloud Service (MCS), you should check the MCS Connection checkbox and fill in the mobile backend ID and (anonymous) access key. The access key is used to create the Authorization header when the app is accessing MCS before you have authenticated with MCS. For example, you might want to send a startSession analytics event before the user has logged in. Note that the access key doesn't have to be the anonymous key per se, you can also use the Authorization string of an MCS user defined in the user realm of your mobile backend. This allows you to access MCS storage collections which are not accessibly for the anonymous user.
-If your app needs to support dynamic MCS connections, you can also specify an EL expression in the mobile backend ID and access key fields. 
+It is convenient to specify as much as possible of the REST resource URL as endpoint. In other words, the part of the URL that is the same for all resources we want to consume should be entered here. This saves you typing on subsequent wizard pages. Exception to this rule is when you specify a connection to MCS, then the URL should end with /mobile, allowing AMPA to use this connection for both custom API calls, as well as MCS platform API calls.
+Note that clicking the _Test Connection_ button typically does not work here as we specified an incomplete URL. Make sure as well that your endpoint does not end with a slash (the wizard will check this before allowing you to go to the next page). If your REST resources are secured you also need to enter the authentication information in the respective fields.
 
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step3b.png)
+
+If you are connecting to Oracle's Mobile Cloud Service (MCS), you should check the MCS Connection checkbox and fill in the mobile backend ID and (anonymous) access key. The access key is used to create the Authorization header when the app is accessing MCS before you have authenticated with MCS. For example, you might want to send a `startSession` analytics event before the user has logged in. Note that the access key doesn't have to be the anonymous key per se, you can also use the Authorization key of an MCS user defined in the user realm of your mobile backend. This allows you to access MCS storage collections which are not accessibly for the anonymous user. You do not need to prefix the access key with "Basic ", AMPA will add or remove this prefix as needed.
+If your app needs to support dynamic MCS connections, you can also specify an EL expression in the mobile backend ID and access key fields. Note that after you authenticated against MCS, MAF will automatically inject the Authorization header in every REST call based on the user login credentials, ignoring the anonymous access key that is specified here.
+
+## Discovering Data Objects (Entities) 
 On the next page, we have four options to discover the data objects (entities) that we want to use in our application:
-* We can specify one or more real REST resource URL's. that the wizard will execute when we press next
+1. Sample REST resource URL's: 
+1. Sample resource payloads: We can specify a sample JSON or XML payload structure which will be parsed to identify candidate data objects.
+1. RAML file: [Restful API Modeling Language (RAML)](http://raml.org/) is an emerging standard for describing and documenting RESTful API’s. RAML is easy to read for humans, and at the same time structured enough for computers to parse the API definitions. By specifying a RAML file the wizard will suggest the data objects, parent-child relations and CRUD resources based on the content of the RAML document. In other words, most of the wizard pages will be pre-filled for you. If you are using Oracle MCS, then a RAML file is auto-created for you while you are defining the endpoints of your custom API. You can download your MCS RAML file to your file system, and use it in the wizard.
 
- specify the REST resources that return data that we want to use in our application. We want to build an application with departments and its employees. So we specify /query/Department to get department data and /entity/Department/{id}/employeesList1 to get employee data.
-Step4
-When clicking Next, each resource will be invoked and the payload returned is parsed for candidate data objects.Note that if a collection of data is returned, for example a list of employees, only the first item in the collection is inspected. If this first employee is not a salesman and thus does not have a commission, the commissionPct attribute will not be identified as part of the employee data object. Likewise, if your resource returns a master-detail structure of departments and employees, you need to make sure that the first department contains employees, otherwise employee will not be identified as a (child) data object. Note that on subsequent wizard pages you can manually add data objects and attributes that were missed out initially but that is additional work that you should avoid if possible.
+### 1. Using Sample REST Resource URL's
+We can specify one or more REST resources including the HTTP method (typically GET) and then the wizard will execute these sample resource(s) when we press _Next_, and parse the response payload and present candidate data objects based on the structure of the response payload. 
+
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step4a.png)
+
+Note that if a collection of data is returned, for example a list of employees, only the first item in the collection is inspected. If this first employee is not a salesman and does not have a commission, the _commissionPct_ attribute will not be identified as part of the employee data object. Likewise, if your resource returns a master-detail structure of departments and employees, you need to make sure that the first department contains employees, otherwise employee will not be identified as a (child) data object. Note that on subsequent wizard pages you can manually add data objects and attributes that were missed out initially but that is additional work that you should avoid if possible.
+
+If specific HTTP headers are required to execute the sample REST resource, then you can click on the _Set Headers_ button and enter the header key-value pairs as needed.
+
+
+
+### Using a Sample Payload
 An alternative way to identify candidate data objects and their attributes is to use the Payload column. If you click on that column, a button appears that you can use to launch a dialog where you can enter a sample payload.
-Step4a
-This option is useful in two situations:
-If the first item of the live data returned by invoking the REST resource lacks some attributes and/or child data
-If the REST resource is not available yet because the back-end development team is still working on it
-When you specify a sample payload, the REST Resource you entered is ignored and not executed, it will only be used as a default value for the “Find All” resource later on in the wizard.
+
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step4b.png)
+
+This option is useful in the following situations:
+* If the first item of the live data returned by invoking the REST resource lacks some attributes and/or child data
+* If the REST resource is not available yet because the back-end development team is still working on it
+* If your application is not retrieving data but only creating (posting) new data. In other words, you do not have a GET resource that returns a response payload that can be parsed. In this case, you specify a sample payload that contains all the attributes that you want to send in your REST call when creating new data. The full signature of the REST call to create new data can be specified later on in the wizard.
+
+When you specify a sample payload, the REST Resource you entered is ignored and not executed, it will only be used to derive a default name for your data object, and will be used as default value for the “Find All” resource later on in the wizard.
+
 It is important to understand that the resources we specify on this page are ONLY used to identify candidate data objects that you want to create and use in your application. Later on in the wizard you can specify the exact resources that must be used for the various read and write actions. The values entered here will only be used as default values for the “Find All” resource later on in the wizard. A typical situation where you will use different resources for discovering data objects and the find-all resource, is when your find-all resource returns a small subset of the attributes. For example, you might have a find-all employee resource that only returns employeeId, firstName and lastName, the attributes that you typically will show in a list view. When the user then clicks on an employee in the list and navigates to the detail screen, the additional employee attributes will then be loaded lazily by invoking a so-called “canonical” employee REST resource that returns all attributes for the given employee. This is a common scenario to optimize performance when you are dealing with large data sets where each data object has a lot of attributes. In such a scenario, which is fully supported by this persistence extension, you should use the canonical REST resource in the Data Object Resources wizard page to ensure all employee attributes will be identified.
 The Flatten Nested Data Objects checkbox is useful when you have a payload like this:
 FlattenPayload
@@ -111,4 +135,3 @@ On the next wizard page, the attributes of each selected data object are present
 On the child accessors page, you can specify attribute mappings for parent-child relationships between data objects. The suggested parent-child relations are based on the structure of the web service payload. This relationship is used at runtime to query detail collections from the SQLIte database so parent-child relationships can be restored when working with cached data. In the screen shot above, we map the countryId from the Location data object to the countryId attribute from the Country data object. Note that the wizard allows you to only select a parent attribute. This is useful when the child data object does not include the attribute that refers to the parent. This is quite common as the web service payload is sent in hierarchical format and including the countryId in the Location data object is redundant. If no child attribute is selected, clicking the Add button will add an additional attribute to the child data object which will be auto-populated at runtime by the AMPA framework code. On the CRUD Methods page you specify which data control method should be invoked for each of the CRUD operations. The drop down lists shows all the available data control methods. 
 
 In addition, you can specify the sort order and the the format for date and datetime attributes included in the payload. The CRUD method information is read at runtime by the generic runtime code included in the extension. For example, when inserting or updating a data object in the mobile user interface, the runtime code will execute the appropriate SQL statement against the local SQLIte database and will invoke the corresponding data control method when online. In offline mode, a pending data sync action will be registered that can be used later on to synchronize the data with the remote server when the user is online again. On the CRUD Method parameters page, you specify the how each parameter of the data control methods selected on the previous wizard page must be populated. In this example we use an ADF BC SDO SOAP web service, where the create, update and remove methods all take just one parameter which contains the data object serialized into XML format. For more complex web service methods, you can also choose to populate the parameter with the value of a data object attribute, a literal value, the value produced by an EL expression, or the value of the quick search field. Here is a screen shot of a the same wizard page when using an AuraPlayer web service. 
-
