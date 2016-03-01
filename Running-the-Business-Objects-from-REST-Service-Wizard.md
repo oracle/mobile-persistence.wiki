@@ -32,9 +32,10 @@ If your app needs to support dynamic MCS connections, you can also specify an EL
 
 ## Discovering Data Objects (Entities) 
 On the next page, we have four options to discover the data objects (entities) that we want to use in our application:
-1. Sample REST resource URL's: 
-1. Sample resource payloads: We can specify a sample JSON or XML payload structure which will be parsed to identify candidate data objects.
-1. RAML file: [Restful API Modeling Language (RAML)](http://raml.org/) is an emerging standard for describing and documenting RESTful API’s. RAML is easy to read for humans, and at the same time structured enough for computers to parse the API definitions. By specifying a RAML file the wizard will suggest the data objects, parent-child relations and CRUD resources based on the content of the RAML document. In other words, most of the wizard pages will be pre-filled for you. If you are using Oracle MCS, then a RAML file is auto-created for you while you are defining the endpoints of your custom API. You can download your MCS RAML file to your file system, and use it in the wizard.
+1. Sample REST resource URL's
+1. Sample resource payloads
+1. RAML file
+1. ADF Business Components Describe
 
 ### 1. Using Sample REST Resource URL's
 We can specify one or more REST resources including the HTTP method (typically GET) and then the wizard will execute these sample resource(s) when we press _Next_, and parse the response payload and present candidate data objects based on the structure of the response payload. 
@@ -47,8 +48,8 @@ If specific HTTP headers are required to execute the sample REST resource, then 
 
 
 
-### Using a Sample Payload
-An alternative way to identify candidate data objects and their attributes is to use the Payload column. If you click on that column, a button appears that you can use to launch a dialog where you can enter a sample payload.
+### 2. Using a Sample Payload
+An alternative way to identify candidate data objects and their attributes is to use the Payload column. If you click on that column, a button appears that you can use to launch a dialog where you can enter a sample JSON or XML payload.
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step4b.png)
 
@@ -60,6 +61,7 @@ This option is useful in the following situations:
 When you specify a sample payload, the REST Resource you entered is ignored and not executed, it will only be used to derive a default name for your data object, and will be used as default value for the “Find All” resource later on in the wizard.
 
 It is important to understand that the resources we specify on this page are ONLY used to identify candidate data objects that you want to create and use in your application. Later on in the wizard you can specify the exact resources that must be used for the various read and write actions. The values entered here will only be used as default values for the “Find All” resource later on in the wizard. A typical situation where you will use different resources for discovering data objects and the find-all resource, is when your find-all resource returns a small subset of the attributes. For example, you might have a find-all employee resource that only returns employeeId, firstName and lastName, the attributes that you typically will show in a list view. When the user then clicks on an employee in the list and navigates to the detail screen, the additional employee attributes will then be loaded lazily by invoking a so-called “canonical” employee REST resource that returns all attributes for the given employee. This is a common scenario to optimize performance when you are dealing with large data sets where each data object has a lot of attributes. In such a scenario, which is fully supported by this persistence extension, you should use the canonical REST resource in the Data Object Resources wizard page to ensure all employee attributes will be identified.
+
 The Flatten Nested Data Objects checkbox is useful when you have a payload like this:
 FlattenPayload
 By default, manager will be created as its own data object. If you want to include the two manager attributes directly in the department data object, you should check this checkbox.
@@ -68,6 +70,12 @@ Step4b
 Now we are ready to click the Next button. When we do this, we first might get a dialog to enter sample values for the path parameters that we have entered in the resources. In our case, we have specified {id} as the path parameter in the employeesList resource to reference the “current” departmentId, so when we press Next the following dialog will appear:
 Step4c
 Note that we need to enter a department number from a department that actually contains employees, otherwise the employee data object will not be identified. Now, finally, the next wizard page with candidate data objects will appear:
+
+### 3. Using RAML File
+[Restful API Modeling Language (RAML)](http://raml.org/) is an emerging standard for describing and documenting RESTful API’s. RAML is easy to read for humans, and at the same time structured enough for computers to parse the API definitions. By specifying a RAML file the wizard will suggest the data objects, parent-child relations and CRUD resources based on the content of the RAML document. In other words, most of the wizard pages will be pre-filled for you. If you are using Oracle MCS, then a RAML file is auto-created for you while you are defining the endpoints of your custom API. You can download your MCS RAML file to your file system, and use it in the wizard.
+
+### 4. Using ADF Business Components Describe
+
 Step5
 We do not need data objects for the relationship link information that is included in the payload, so we uncheck the Select checkbox for these data objects.We modify the class names for the department and employee data objects so we get Java classes generated with nice singular class names. And to support offline mode, we check the Persist checkbox for both data objects.
 Step5a
