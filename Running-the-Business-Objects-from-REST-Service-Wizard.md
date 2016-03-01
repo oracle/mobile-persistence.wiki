@@ -33,9 +33,9 @@ If your app needs to support dynamic MCS connections, you can also specify an EL
 ## Discovering Data Objects (Entities) 
 On the next page, we have four options to discover the data objects (entities) that we want to use in our application:
 1. Sample REST resource URL's
-1. Sample resource payloads
-1. RAML file
-1. ADF Business Components Describe
+2. Sample resource payloads
+3. RAML file
+4. ADF Business Components Describe
 
 ### 1. Using Sample REST Resource URL's
 We can specify one or more REST resources including the HTTP method (typically GET) and then the wizard will execute these sample resource(s) when we press _Next_, and parse the response payload and present candidate data objects based on the structure of the response payload. 
