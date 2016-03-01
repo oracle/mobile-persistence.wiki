@@ -32,6 +32,7 @@ If your app needs to support dynamic MCS connections, you can also specify an EL
 
 ## Discovering Data Objects (Entities) 
 On the next page, we have four options to discover the data objects (entities) that we want to use in our application:
+
 1. Sample REST resource URL's
 
 2. Sample resource payloads
