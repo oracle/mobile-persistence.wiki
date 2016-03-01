@@ -61,6 +61,7 @@ Note that we need to enter a department number from a department that actually c
 It is important to understand that the resources we specify on this page are ONLY used to identify candidate data objects that you want to create and use in your application. Later on in the wizard you can specify the exact resources that must be used for the various read and write actions. The values entered here will only be used as default values for the “Find All” resource later on in the wizard. A typical situation where you will use different resources for discovering data objects and the find-all resource, is when your find-all resource returns a small subset of the attributes. For example, you might have a find-all employee resource that only returns employeeId, firstName and lastName, the attributes that you typically will show in a list view. When the user then clicks on an employee in the list and navigates to the detail screen, the additional employee attributes will then be loaded lazily by invoking a so-called “canonical” employee REST resource that returns all attributes for the given employee. This is a common scenario to optimize performance when you are dealing with large data sets where each data object has a lot of attributes. In such a scenario, which is fully supported by this persistence extension, you should use the canonical REST resource in the Data Object Resources wizard page to ensure all employee attributes will be identified.
 
 **Understanding the Flatten Nested Data Objects Option**
+
 The Flatten Nested Data Objects checkbox is useful when you have a payload like this:
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/FlattenPayload.png)
@@ -98,7 +99,7 @@ Oracle ADF Business Components allow you to publish a REST API that works on top
 When executing such a _/describe_ URL, a set of metadata describing the REST resources is returned. When using this option, the AMPA wizard wil inspect this metadata and pre-fill the data objects and REST resource panels later on in this wizard.
 
 ## Selecting Data Objects
-Based on the option you used to discover data objects, this wizard page will present you with a list of suggested data objects that you might want to use in your application. The accuracy of this list depends on the method you used to discover your data objects. If you have used sample resource URL's, you might see a lot of candidate data objects that you do not need. For example, when using a TopLink/EclipseLink REST resource like this:
+This wizard page will present you with a list of suggested data objects that you might want to use in your application. The accuracy of this list depends on the method you used to discover your data objects. If you have used sample resource URL's, you might see some candidate data objects that you do not need. For example, when using a TopLink/EclipseLink REST resource like this:
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/ToplinkRest.png)
 
@@ -106,15 +107,15 @@ this page will show candidate data objects for the relationship link information
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step5a.png)
 
-We simply uncheck the _Select_ checkbox for these unwanted data objects. We modify the class names for the department and employee data objects so we get Java classes generated with valid, nice singular class names. 
+You can simply uncheck the _Select_ checkbox for these unwanted data objects. You should modify the class names for each data object you select, so we get Java classes generated with valid, nice singular class names. 
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step5b.png)
 
 Check the _Persist_ checkbox for each data object you want to cache the data so you can access it in offline mode. This will instruct AMPA to create a SQLite table for the data object that is populated at runtime based on the REST resources we specify later on to retrieve the data.
 
-**Note**: if you do not want to cache data objects for offline access, you can still use AMPA for offline transactions. The transactions are stored in a separate DATA_SYNCH_ACTIONS table and synchronization is independent of the data object tables.
+**Note**: if you do not want to persist data objects for offline access, for example because you are using the MAF transport layer caching policy, you can still use AMPA for offline transactions. The transactions are stored in a separate DATA_SYNCH_ACTIONS table and synchronization is independent of the data object tables.
 
-If you have used a RAML file or ADF BC REST Describe URL, the list of candidate data objects is usually quite accurate as it is based on the metadata definitions, and will not contain "fake" data objects like the Links data object we saw above.
+If you have used a RAML file or ADF BC REST Describe URL, the list of candidate data objects is usually quite accurate as it is based on the metadata definitions, and will not contain "fake" data objects like the _Links_ data object we saw above.
 
 ## Inspecting and Modifying Data Object Attributes
 On the next wizard page, the attributes of each selected data object are presented.
@@ -124,16 +125,27 @@ On the next wizard page, the attributes of each selected data object are present
 You can set/change the key, required, attribute name, name in payload, Java type and DB column type of each attribute as desired. For an attribute carrying very sensitive data you can choose to not persist it, which causes the attribute value to be null when running the app in offline mode. When using sample resources, you usually need to modify the Java type for the attributes as they typically will show up as java.lang.String. Some attributes may show up as java.math.BigDecimal when the payload value is not enclosed in double quotes. You can easily change the Java types using the class picker, and the DB column type will automatically be updated based on the Java type you selected.
 Typical type changes include changing numeric attributes from String or BigDecimal to Long or Integer, and date attributes should be set to `java.util.Date`.
 
-If you have used 
+If you have used a RAML file or ADF BC REST Describe to discover the data objects, the default attribute type is usually correct and does not need modification.
 
-It is very important that the key attribute(s) are truly unique. The persistence runtime uses an entity (data object) cache based on the key specified here. If you have multiple data object instances with the same key then they will all show up with the same attribute values: the attribute values of the last instance processed with this key. For a child data object, the reference attribute(s) to the parent might be part of the key. If your payload does not contain such reference attribute(s) you can create them in step 7 of the wizard. You then need to go back to step 6 to mark these “parent-populated” attributes as key attribute.
+### Setting the Key Attribute(s)
+It is very important that the key attribute(s) are truly unique. The persistence runtime uses an entity (data object) cache based on the key specified here. If you have multiple data object instances with the same key then they will all show up with the same attribute values: the attribute values of the last instance processed with this key. For a child data object, the reference attribute(s) to the parent might be part of the key. If your payload does not contain such reference attribute(s) you can create them in step 7 of the wizard. You then need to go back to step 6 to mark these 
+“parent-populated” attributes as key attribute.
 
-In the Parent-Child Accessors wizard page, you can set up parent-child relationships between data objects.When you have specified REST resources that return parent and child data in the same payload, and both data objects have been selected, the Accessor drop down list will be pre-populated with these relations. However, in our example the employees working in a department are not included in the payload that returns the department data, instead a separate REST resource must be invoked to get the employee data for a specific department. This is why the Accessor drop down list is empty.
+## Specifying Parent-Child Relations
+In the _Parent-Child Accessors_ wizard page, you can set up parent-child relationships between data objects. When you have specified REST resources that return parent and child data in the same payload, and both data objects have been selected, the Accessor drop down list will be pre-populated with these relations. When using RAML file or ADF BC REST Describe, the accessors are usually pre-filled as well.
+
+However, if child resources are retrieved in a separate REST call and not included in the payload of the parent,the Accessor drop down list will be empty.  For example, in the sample Toplink/EclipseLink payload we showed before, the employees working in a department are not included in the payload that returns the department data, instead a separate REST resource must be invoked to get the employee data for a specific department. 
+
 Step7
-We can still set-up this parent child relation manually so we can build master-detail screens in the mobile user interface. To create this one-to-many relationship between department and its employees, we click the green plus icon and fill the accessor fields as shown below:
+
+Un such a case, we can set-up this parent child relation manually so we can build master-detail screens in the mobile user interface. To create this one-to-many relationship between department and its employees, we click the green plus icon and fill the accessor fields as shown below:
+
 Step7a
+
 Note that the Child Accessor Resource field is prepopulated with the resource we used to identify the employee data object in step 4 of the wizard, which is the correct value in our example. We have set the Child Accessor attribute to employees, which means a getEmployees method will be generated in the department data object, and an employees collection will show under the department node in the data control that we will create later on. After clicking OK the wizard page looks like this:
+
 Step7b
+
 Now we need to define the attribute mapping for this relationship. As you can see, there is no departmentId attribute on the employee data object. However, we need such an attribute so we can restore the one-to-many relationship when running in offline mode. In other words, we need to set up a foreign key relationship between the underlying department and employees tables which will be created by the persistence runtime code when we start the application for the first time. We do this by selecting only the departmentId parent attribute and then clicking on the Add button. This will add a departmentDepartmentId attribute to the employee data object (and a column in the underlying table).
 Step7c
 Although this attribute is not included in the REST payload when querying the employee details for a department, the persistence runtime code will populate this attribute (and underlying column value) based on the department instance for which the employee details are retrieved.
