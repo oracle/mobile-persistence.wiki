@@ -117,6 +117,9 @@ Check the _Persist_ checkbox for each data object you want to cache the data so 
 
 If you have used a RAML file or ADF BC REST Describe URL, the list of candidate data objects is usually quite accurate as it is based on the metadata definitions, and will not contain "fake" data objects like the _Links_ data object we saw above.
 
+### Creating New Data Objects
+You can also create completely new data objects on this wizard page. For example, you can use this option for creating data objects that only live on the mobile device and are not populated through REST web services.
+
 ## Inspecting and Modifying Data Object Attributes
 On the next wizard page, the attributes of each selected data object are presented.
 
