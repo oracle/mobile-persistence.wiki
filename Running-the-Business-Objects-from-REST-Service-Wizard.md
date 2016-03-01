@@ -39,7 +39,7 @@ On the next page, we have four options to discover the data objects (entities) t
 
 3. RAML file
 
-4. ADF Business Components Describe
+4. ADF Business Components REST Describe
 
 ### 1. Using Sample REST Resource URL's
 We can specify one or more REST resources including the HTTP method (typically GET) and then the wizard will execute these sample resource(s) when we press _Next_, and parse the response payload and present candidate data objects based on the structure of the response payload. 
@@ -50,12 +50,27 @@ Note that if a collection of data is returned, for example a list of employees, 
 
 If specific HTTP headers are required to execute the sample REST resource, then you can click on the _Set Headers_ button and enter the header key-value pairs as needed.
 
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step4b.png)
 
+When you have entered path parameters enclosed in curly brackets, we will be presented with a dialog to enter sample values for these path parameters when clicking _Next_ button. In the above example, we have specified {id} as the path parameter in the employeesList resource to reference the “current” departmentId, so when we press Next the following dialog will appear:
+
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step4c.png)
+
+Note that we need to enter a department number from a department that actually contains employees, otherwise the employee data object will not be identified.
+
+It is important to understand that the resources we specify on this page are ONLY used to identify candidate data objects that you want to create and use in your application. Later on in the wizard you can specify the exact resources that must be used for the various read and write actions. The values entered here will only be used as default values for the “Find All” resource later on in the wizard. A typical situation where you will use different resources for discovering data objects and the find-all resource, is when your find-all resource returns a small subset of the attributes. For example, you might have a find-all employee resource that only returns employeeId, firstName and lastName, the attributes that you typically will show in a list view. When the user then clicks on an employee in the list and navigates to the detail screen, the additional employee attributes will then be loaded lazily by invoking a so-called “canonical” employee REST resource that returns all attributes for the given employee. This is a common scenario to optimize performance when you are dealing with large data sets where each data object has a lot of attributes. In such a scenario, which is fully supported by this persistence extension, you should use the canonical REST resource in the Data Object Resources wizard page to ensure all employee attributes will be identified.
+
+**Understanding the Flatten Nested Data Objects Option**
+The Flatten Nested Data Objects checkbox is useful when you have a payload like this:
+
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/FlattenPayload.png)
+
+By default, manager will be created as its own data object. If you want to include the two manager attributes directly in the department data object, you should check this checkbox.
 
 ### 2. Using a Sample Payload
 An alternative way to identify candidate data objects and their attributes is to use the Payload column. If you click on that column, a button appears that you can use to launch a dialog where you can enter a sample JSON or XML payload.
 
-![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step4b.png)
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step4d.png)
 
 This option is useful in the following situations:
 * If the first item of the live data returned by invoking the REST resource lacks some attributes and/or child data
@@ -64,28 +79,53 @@ This option is useful in the following situations:
 
 When you specify a sample payload, the REST Resource you entered is ignored and not executed, it will only be used to derive a default name for your data object, and will be used as default value for the “Find All” resource later on in the wizard.
 
-It is important to understand that the resources we specify on this page are ONLY used to identify candidate data objects that you want to create and use in your application. Later on in the wizard you can specify the exact resources that must be used for the various read and write actions. The values entered here will only be used as default values for the “Find All” resource later on in the wizard. A typical situation where you will use different resources for discovering data objects and the find-all resource, is when your find-all resource returns a small subset of the attributes. For example, you might have a find-all employee resource that only returns employeeId, firstName and lastName, the attributes that you typically will show in a list view. When the user then clicks on an employee in the list and navigates to the detail screen, the additional employee attributes will then be loaded lazily by invoking a so-called “canonical” employee REST resource that returns all attributes for the given employee. This is a common scenario to optimize performance when you are dealing with large data sets where each data object has a lot of attributes. In such a scenario, which is fully supported by this persistence extension, you should use the canonical REST resource in the Data Object Resources wizard page to ensure all employee attributes will be identified.
-
-The Flatten Nested Data Objects checkbox is useful when you have a payload like this:
-FlattenPayload
-By default, manager will be created as its own data object. If you want to include the two manager attributes directly in the department data object, you should check this checkbox.
-Before we actually click the Next button, we need to specify a header parameter to ensure the payload is returned in JSON format rather than XML. We click the Set Headers button, and click Add in the dialog that appears and then we set Content-Type to application/json.
-Step4b
-Now we are ready to click the Next button. When we do this, we first might get a dialog to enter sample values for the path parameters that we have entered in the resources. In our case, we have specified {id} as the path parameter in the employeesList resource to reference the “current” departmentId, so when we press Next the following dialog will appear:
-Step4c
-Note that we need to enter a department number from a department that actually contains employees, otherwise the employee data object will not be identified. Now, finally, the next wizard page with candidate data objects will appear:
-
 ### 3. Using RAML File
-[Restful API Modeling Language (RAML)](http://raml.org/) is an emerging standard for describing and documenting RESTful API’s. RAML is easy to read for humans, and at the same time structured enough for computers to parse the API definitions. By specifying a RAML file the wizard will suggest the data objects, parent-child relations and CRUD resources based on the content of the RAML document. In other words, most of the wizard pages will be pre-filled for you. If you are using Oracle MCS, then a RAML file is auto-created for you while you are defining the endpoints of your custom API. You can download your MCS RAML file to your file system, and use it in the wizard.
+[Restful API Modeling Language (RAML)](http://raml.org/) is an emerging standard for describing and documenting RESTful API’s. RAML is easy to read for humans, and at the same time structured enough for computers to parse the API definitions. By specifying a RAML file the wizard will suggest the data objects, parent-child relations and CRUD resources based on the content of the RAML document. In other words, most of the wizard pages will be pre-filled for you. 
 
-### 4. Using ADF Business Components Describe
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step4e.png)
 
-Step5
-We do not need data objects for the relationship link information that is included in the payload, so we uncheck the Select checkbox for these data objects.We modify the class names for the department and employee data objects so we get Java classes generated with nice singular class names. And to support offline mode, we check the Persist checkbox for both data objects.
-Step5a
+If you are using Oracle MCS, then a RAML file is auto-created for you while you are defining the endpoints of your custom API. 
+
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/McsRaml.png)
+
+You can download your MCS RAML file to your file system using the download button in the upper right corner as shown above, and then use it in the wizard.
+
+### 4. Using ADF Business Components REST Describe
+Oracle ADF Business Components allow you to publish a REST API that works on top of the application module that exposes a set of so-called view objects. Check out the [ADF BC REST documentation](https://docs.oracle.com/middleware/1221/adf/develop/GUID-8F85F6FA-1A13-4111-BBDB-1195445CB630.htm#ADFFD589) for more info. When you create this REST API, a so-called _/describe_ resource is automatically included.
+
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step4f.png)
+
+When executing such a _/describe_ URL, a set of metadata describing the REST resources is returned. When using this option, the AMPA wizard wil inspect this metadata and pre-fill the data objects and REST resource panels later on in this wizard.
+
+## Selecting Data Objects
+Based on the option you used to discover data objects, this wizard page will present you with a list of suggested data objects that you might want to use in your application. The accuracy of this list depends on the method you used to discover your data objects. If you have used sample resource URL's, you might see a lot of candidate data objects that you do not need. For example, when using a TopLink/EclipseLink REST resource like this:
+
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/ToplinkRest.png)
+
+this page will show candidate data objects for the relationship link information that is included in the payload:
+
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step5a.png)
+
+We simply uncheck the _Select_ checkbox for these unwanted data objects. We modify the class names for the department and employee data objects so we get Java classes generated with valid, nice singular class names. 
+
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step5b.png)
+
+Check the _Persist_ checkbox for each data object you want to cache the data so you can access it in offline mode. This will instruct AMPA to create a SQLite table for the data object that is populated at runtime based on the REST resources we specify later on to retrieve the data.
+
+**Note**: if you do not want to cache data objects for offline access, you can still use AMPA for offline transactions. The transactions are stored in a separate DATA_SYNCH_ACTIONS table and synchronization is independent of the data object tables.
+
+If you have used a RAML file or ADF BC REST Describe URL, the list of candidate data objects is usually quite accurate as it is based on the metadata definitions, and will not contain "fake" data objects like the Links data object we saw above.
+
+## Inspecting and Modifying Data Object Attributes
 On the next wizard page, the attributes of each selected data object are presented.
-Step6
-You can set/change the key, required, name, Java type and DB column type of each attribute as desired. For an attribute carrying very sensitive data you can choose to not persist it, which causes the attribute value to be null when running the app in offline mode. You usually need to modify the Java type for the attributes as they typically will show up as java.lang.String. Some attributes may show up as java.math.BigDecimal when the payload value is not enclosed in double quotes. Anyway, you can easily change the Java types using the class picker, and the DB column type will automatically be updated based on the Java type you selected.
+
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step6.png)
+
+You can set/change the key, required, attribute name, name in payload, Java type and DB column type of each attribute as desired. For an attribute carrying very sensitive data you can choose to not persist it, which causes the attribute value to be null when running the app in offline mode. When using sample resources, you usually need to modify the Java type for the attributes as they typically will show up as java.lang.String. Some attributes may show up as java.math.BigDecimal when the payload value is not enclosed in double quotes. You can easily change the Java types using the class picker, and the DB column type will automatically be updated based on the Java type you selected.
+Typical type changes include changing numeric attributes from String or BigDecimal to Long or Integer, and date attributes should be set to `java.util.Date`.
+
+If you have used 
+
 It is very important that the key attribute(s) are truly unique. The persistence runtime uses an entity (data object) cache based on the key specified here. If you have multiple data object instances with the same key then they will all show up with the same attribute values: the attribute values of the last instance processed with this key. For a child data object, the reference attribute(s) to the parent might be part of the key. If your payload does not contain such reference attribute(s) you can create them in step 7 of the wizard. You then need to go back to step 6 to mark these “parent-populated” attributes as key attribute.
 
 In the Parent-Child Accessors wizard page, you can set up parent-child relationships between data objects.When you have specified REST resources that return parent and child data in the same payload, and both data objects have been selected, the Accessor drop down list will be pre-populated with these relations. However, in our example the employees working in a department are not included in the payload that returns the department data, instead a separate REST resource must be invoked to get the employee data for a specific department. This is why the Accessor drop down list is empty.
