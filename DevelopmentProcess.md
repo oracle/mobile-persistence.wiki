@@ -31,5 +31,7 @@ However, for quick testing of your model/persistence layer and/or user prototypi
 UI logic is typically coded in managed beans, however put as much logic as possible in the model layer, this will make development faster, and your code will be easier to understand and maintain. We have seen many examples of extensive Java coding in managed beans, with programmatic invocation of binding operations defined in the page definition, or programmatic evaluation of binding expressions which often is not needed. 
 While MAF development follows a Model-View-Controller architecture, the Model layer of a MAF application is never reused with another view technology, so be pragmatic, a tighter coupling with some UI logic in the entity or service class is really not a problem, it will make your life much easier!   
 
+##Secure your Application
+To be provided
  
  
