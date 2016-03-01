@@ -137,38 +137,56 @@ It is very important that the key attribute(s) are truly unique. The persistence
 ## Specifying Parent-Child Relations
 In the _Parent-Child Accessors_ wizard page, you can set up parent-child relationships between data objects. When you have specified REST resources that return parent and child data in the same payload, and both data objects have been selected, the Accessor drop down list will be pre-populated with these relations. When using RAML file or ADF BC REST Describe, the accessors are usually pre-filled as well.
 
-However, if child resources are retrieved in a separate REST call and not included in the payload of the parent,the Accessor drop down list will be empty.  For example, in the sample Toplink/EclipseLink payload we showed before, the employees working in a department are not included in the payload that returns the department data, instead a separate REST resource must be invoked to get the employee data for a specific department. 
+However, if child resources are retrieved in a separate REST call and not included in the payload of the parent,the Accessor drop down list will be empty.  
 
-Step7
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step7a.png)
 
-Un such a case, we can set-up this parent child relation manually so we can build master-detail screens in the mobile user interface. To create this one-to-many relationship between department and its employees, we click the green plus icon and fill the accessor fields as shown below:
+For example, in the sample Toplink/EclipseLink payload we showed before, the employees working in a department are not included in the payload that returns the department data, instead a separate REST resource must be invoked to get the employee data for a specific department. 
+In such a case, we can set-up this parent child relation manually so we can build master-detail screens in the mobile user interface. To create a one-to-many relationship like between department and its employees, we click the green plus icon and fill the accessor fields as shown below:
 
-Step7a
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step7b.png)
 
-Note that the Child Accessor Resource field is prepopulated with the resource we used to identify the employee data object in step 4 of the wizard, which is the correct value in our example. We have set the Child Accessor attribute to employees, which means a getEmployees method will be generated in the department data object, and an employees collection will show under the department node in the data control that we will create later on. After clicking OK the wizard page looks like this:
+Note that the Child Accessor Resource field is prepopulated with the resource we used to identify the employee data object in step 4 of the wizard, which is the correct value in our example. We have set the Child Accessor attribute to employees, which means a `getEmployees` method will be generated in the department data object, and an employees collection will show under the department node in the data control that you can create later on. After clicking OK the wizard page looks like this:
 
-Step7b
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step7c.png)
 
-Now we need to define the attribute mapping for this relationship. As you can see, there is no departmentId attribute on the employee data object. However, we need such an attribute so we can restore the one-to-many relationship when running in offline mode. In other words, we need to set up a foreign key relationship between the underlying department and employees tables which will be created by the persistence runtime code when we start the application for the first time. We do this by selecting only the departmentId parent attribute and then clicking on the Add button. This will add a departmentDepartmentId attribute to the employee data object (and a column in the underlying table).
-Step7c
+### Specifying Attribute Mappings for Parent-Child Relations
+For each parent-child accessor, wether it is pre-filled or created manually, we need to specify attribute mappings so we can restore the one-to-many or one-to-one relationship when running in offline mode. In database terms, we need to set up a foreign key relationship between the underlying parent and child data object tables.
+
+If the child data object contains a foreign key attribute that is included in the response payload, this is easy, you just select the parent key attribute at the left and child foreign key attribute at the right and click the _Add_ button to add the attribute mapping. However, this foreign key attribute might not be present in the child data object because the payload does not include it, typically because the child data is nested within the parent payload data so there is no need to include the "foreign key" attribute as the value is inferred by the hierarchical nature of the payload.
+
+Since AMPA still needs such an attribute for offline mode, as explained above, you can also select just a parent attribute and click _Add_ button without selecting a matching child attribute.
+
+Here is an example, where only the departmentId parent attribute is selected
+
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step7d.png)
+
+Clicking the _Add_ button will add a `departmentDepartmentId` attribute to the employee data object (and a column in the underlying table):
+
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step7e.png)
+
 Although this attribute is not included in the REST payload when querying the employee details for a department, the persistence runtime code will populate this attribute (and underlying column value) based on the department instance for which the employee details are retrieved.
-We also want to display the manager name with a department, so we need to define a one-to-one relationship between department and employee. We click the green plus icon again, and now we define the employee data object as the parent and the department data object as the child.
-ParentAccessor
-This time we define the parent accessor instead of the child accessor. This is because we want a getManager method in the department data object. We do not need a getManagedDepartments method in the employee data object because the user interface will not show a list of departments managed by an employee. So, indeed, whether or not you need to specify parent and/or child resources depends on the user interface requirements. If you are not (yet) sure about these UI requirements, you can stay on the safe-side and define both accessors. The persistence runtime will only invoke the associated REST resource when the data is actually requested by the user interface.
-After clicking OK in the accessor dialog, we need to select the employeeId parent attribute and click the Add button so we can restore this one-to-one relationship in offline mode as well.
-Step7e
-Now both the department and employee data object have an additional parent-populated attribute. You might have noticed that the name of this attribute is the name of the data object suffixed with the selected parent attribute name.To get clean attribute names it is better to change these attribute names. We can do this by clicking the Back button, select the department data object and rename the employeeEmployeeId attribute to managerId.
-Step7f
-Likewise, we should rename the departmentDepartmentId attribute in the employee data object to just employeeId. When we click Next we can see the new attribute names in the parent and child attribute lists.
-Step7g
-We can now click Next  to advance to step 8 of the wizard. On this wizard page we can define the various REST resources and associated HTTP method that should be used for the various read and write actions.
-Step8
-For the employee service, the resources look slightly different, there is no Find All Resource specified because the employees are retrieved through the child accessor resource we defined before.
-Step8a
-Note that if your user interface also should provide direct access to all employees, you can still add a Find All Resource here (which would be /query/Employee.findAll). Also note the date/datetime format should match the format of the data attributes in the payload. In the Sort Order field you can define a comma-separated list of attribute names. You can suffix the attribute name with ” desc” to get a descending sort for the attribute. Note that the sort order specified here is the default order in the user interface. The persistence runtime code makes it easy to add UI controls to change the sort order at runtime.
-The Quick Search Resource is useful for large data sets. For a large data set you typically do not want to execute a Find All Resource that brings in all instances, as this might cause your device to go out of memory. In such a situation you define a quick search facility in the user interface that will bring in only the instances that match the search criterium. When your data set is not that big, and you use the Find All Resource to get all instances at once, you can execute a quick search filter directly against the on-device SQLite database which is very fast as no web service needs to be invoked.
-As discussed above, the Get Canonical Resource is useful in a situation where you have a data object with many attributes, and you only want to bring in all the attributes once a specific data object instance has been selected from a list.
+
+The name of this parent-populated attribute is the name of the data object suffixed with the selected parent attribute name. To get clean attribute names it is better to change these attribute names. In the example above, we can do this by clicking the _Back_ button, select the department data object and rename the `departmentDepartmentId` attribute to `departmentId`.
+
+## Defining CRUD REST Resources
+In step 8 of the wizard page we can define the REST resources and associated HTTP methods that should be used for the various read and write actions. 
+
+
+When using a RAML file or ADF BC REST Describe to discover data objects, this page is typically pre-filled with resources based on REST best-practice conventions: a POST resource is typically used for creating a resource, a PUT or PATCH resource for updating/merging, and a DELETE resource for deleting a resource. If you have used sample resource URLs to discover your data objects, the **Find All Resource** is defaulted to this sample resource. 
+
+The **Quick Search Resource** is useful for large data sets. For a large data set you typically do not want to execute a Find All Resource that brings in all instances, as this might cause your device to go out of memory. In such a situation you define a quick search facility in the user interface that will bring in only the instances that match the search criterium. When your data set is not that big, and you use the Find All Resource to get all instances at once, you can execute a quick search filter directly against the on-device SQLite database which is very fast as no web service needs to be invoked.
+
+As discussed above, the **Canonical Resource** is useful in a situation where you have a data object with many attributes, and you only want to bring in all the attributes once a specific data object instance has been selected from a list.
+If you specify the **Canonical trigger Attribute**, AMPA will generate code in the Data Object Java class that will automatically invoke the canonical REST resource when the value of this attribute is retrieved through the getter method. For example, if the department Find All Resource returns a list of department id and name, which are shown on a department list page, if you then select a department from the list and go to the detail page which shows all department attributes, then we can set the **Canonical Trigger Attribute** to locationId, the getLocationId method will fire when we navigate to the detail page, and AMPA has generated code inside this getter method to automatically invoke the conical REST resource. 
+
+The **Payload Date Format** and **Payload DateTime Format** fields can be used to specify the Java data pattern that should be used to convert the date attribute string values in the payload to a `java.util.Date` instance.
+
+In the **Sort Order** field you can define a comma-separated list of attribute names. You can suffix the attribute name with ” desc” to get a descending sort for the attribute. Note that the sort order specified here is the default order in the user interface. The persistence runtime code makes it easy to add UI controls to change the sort order at runtime.
+
+##Specifying CRUD Resource Details
 In step 9 of the wizard we can specify parameters and their values for the various REST resources that we defined in step 8. The wizard provides some smart defaulting, but it is good practice to check whether these defaults also make sense in your specific situation.
+
 Step9
 Any path parameters, enclosed in curly brackets, that you used in the REST resources specified on the previous page will be pre-displayed. Using the Add button you can add additional query parameters. REST resources that perform a POST, PUT or PATCH typically do not use parameters but instead send the data as a JSON object or JSON array in the payload.In such a case you need to check the Send Serialized Data Object as Payload checkbox.
 Step9a
@@ -178,27 +196,10 @@ SerializedDataObject: If the data that must be persisted should be sent through 
 LiteralValue: Populates the parameter with a literal value specified in the Literal Value column.
 ELExpression: Populates the parameter with a value obtained by evaluating an EL Expression. You specify the EL Expression in the Literal Value column. You can use EL Expressions with any scope (applicationScope, pageFlowScope, viewScope, deviceScope, preferenceScope) but it is your own responsibility that the expression is valid in the execution context of the REST service call. Remember that when making transactions in offline mode, the REST service will be invoked later and the EL expression context will then be determined by the task flow and page that triggers the data synchronization.
 SearchValue: Populates the parameter with the value of the quick search value entered in the user interface. You will typically use this value provider only with the Quick Search Resource that you can define in step 8.
-Step10
+
+##Setting Generator Options
 On this last wizard page you can define the Java packages in which the data object classes and service classes will be generated. If you run the wizard again using the same data object names, for example because payload structures have changed, you can configure whether existing Java classes should be overridden. Note that any custom code that you added to a class will be lost when you regenerate the class. The Overwrite Service Object Classes checkbox is unchecked by default because the service class typically does not need to change when payload structures change, and this is also the class that most likely contains custom code that you added after generation.
 When clicking Finish the wizard generator log shows all the files that have been generated:
 GeneratorLog
 We can inspect the generated files by opening them through the navigator window
 
-
-
-
-
-
-SOAP wizard
-
-The starting point of this wizard is the selection of a SOAP web service data control that you created using the standard JDeveloper Web Service Data Control (SOAP/REST) wizard. 
-
-When clicking Next,the wizard will inspect the payload of the various methods in the web service data control and present a list of candidate data objects that you might want to use in your application. 
-
-You will typically modify the class name for each data object to get descriptive, singular class names generated. 
-
-On the next wizard page, the attributes of each selected data object are presented, You can change the key, required, name, Java type and DB column type of each attribute as desired. However, since the type information is based on the XSD of the web service, you typically can leave the defaults values as they are. 
-
-On the child accessors page, you can specify attribute mappings for parent-child relationships between data objects. The suggested parent-child relations are based on the structure of the web service payload. This relationship is used at runtime to query detail collections from the SQLIte database so parent-child relationships can be restored when working with cached data. In the screen shot above, we map the countryId from the Location data object to the countryId attribute from the Country data object. Note that the wizard allows you to only select a parent attribute. This is useful when the child data object does not include the attribute that refers to the parent. This is quite common as the web service payload is sent in hierarchical format and including the countryId in the Location data object is redundant. If no child attribute is selected, clicking the Add button will add an additional attribute to the child data object which will be auto-populated at runtime by the AMPA framework code. On the CRUD Methods page you specify which data control method should be invoked for each of the CRUD operations. The drop down lists shows all the available data control methods. 
-
-In addition, you can specify the sort order and the the format for date and datetime attributes included in the payload. The CRUD method information is read at runtime by the generic runtime code included in the extension. For example, when inserting or updating a data object in the mobile user interface, the runtime code will execute the appropriate SQL statement against the local SQLIte database and will invoke the corresponding data control method when online. In offline mode, a pending data sync action will be registered that can be used later on to synchronize the data with the remote server when the user is online again. On the CRUD Method parameters page, you specify the how each parameter of the data control methods selected on the previous wizard page must be populated. In this example we use an ADF BC SDO SOAP web service, where the create, update and remove methods all take just one parameter which contains the data object serialized into XML format. For more complex web service methods, you can also choose to populate the parameter with the value of a data object attribute, a literal value, the value produced by an EL expression, or the value of the quick search field. Here is a screen shot of a the same wizard page when using an AuraPlayer web service. 
