@@ -1,4 +1,4 @@
-On the next page you can specify the REST connection:
+On this page you can specify the REST connection:
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step3.png)
 
