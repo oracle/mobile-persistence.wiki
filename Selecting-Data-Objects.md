@@ -18,3 +18,5 @@ If you have used a RAML file or ADF BC REST Describe URL, the list of candidate 
 
 ### Creating New Data Objects
 You can also create completely new data objects on this wizard page. For example, you can use this option for creating data objects that only live on the mobile device and are not populated through REST web services.
+
+[[Next|Inspecting and Modifying Data Object Attributes]] 
