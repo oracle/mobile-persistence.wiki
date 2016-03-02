@@ -17,3 +17,5 @@ If you specify the **Canonical trigger Attribute**, AMPA will generate code in t
 The **Payload Date Format** and **Payload DateTime Format** fields can be used to specify the Java data pattern that should be used to convert the date attribute string values in the payload to a `java.util.Date` instance.
 
 In the **Sort Order** field you can define a comma-separated list of attribute names. You can suffix the attribute name with ” desc” to get a descending sort for the attribute. Note that the sort order specified here is the default order in the user interface. The persistence runtime code makes it easy to add UI controls to change the sort order at runtime.
+
+[[Next|Specifying CRUD Resource Details]]
