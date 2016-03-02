@@ -1,5 +1,5 @@
 * [[Overview of Development Process|DevelopmentProcess]]
-* [[Creating the Model and Persistence Layer|PersistenceLayer]]
+* Creating the Model and Persistence Layer
    * [[Understanding the AMPA Runtime Persistence Architecture | RuntimeArchitecture]] 
    * [[Running the Business Objects from REST Service Wizard]] 
       * [[Launching the Wizard]] 
