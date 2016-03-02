@@ -1,15 +1,9 @@
 This wizard page will present you with a list of suggested data objects that you might want to use in your application. The accuracy of this list depends on the method you used to discover your data objects. If you have used sample resource URL's, you might see some candidate data objects that you do not need. For example, when using a TopLink/EclipseLink REST resource like this:
-
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/ToplinkRest.png)
-
 this page will show candidate data objects for the relationship link information that is included in the payload:
-
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step5a.png)
-
 You can simply uncheck the _Select_ checkbox for these unwanted data objects. You should modify the class names for each data object you select, so you get Java classes generated with valid, nice singular class names. 
-
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step5b.png)
-
 Check the _Persist_ checkbox for each data object you want to cache the data so you can access it in offline mode. This will instruct AMPA to create a SQLite table for the data object that is populated at runtime based on the REST resources you specify later on to retrieve the data.
 
 **Note**: if you do not want to persist data objects for offline access, for example because you are using the MAF transport layer caching policy, you can still use AMPA for offline transactions. The transactions are stored in a separate DATA_SYNCH_ACTIONS table and synchronization is independent of the data object tables.
