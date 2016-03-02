@@ -1,0 +1,33 @@
+In step 9 of the wizard you can specify resource details, including query and path parameters and their values for the various REST resources that you defined in the previous page. The wizard page uses some smart defaulting, but it is good practice to check whether these defaults also make sense in your specific situation.
+
+The **Send Serialized Data Object as Payload** checkbox should usually be checked when making a PUT, POST or PATCH request. By checking this checkbox, AMPA will create a request payload with key value pairs for each data object attribute that has the **Name in Payload** property set:
+
+`{"departmentId":10,`
+ `"departmentName": "Accounting",`
+ `"locationId": 1400,`
+ `"managerId": 103}`
+
+If you check the **Send as Array** checkbox, the JSON object that holds the key-value pairs is enclosed with brackets:
+
+`[{"departmentId":10,`
+ `"departmentName": "Accounting",`
+ `"locationId": 1400,`
+ `"managerId": 103}]`
+
+In the **Attributes to Exclude** field, you can specify a comma-delimited list of attribute names that should not be serialized into the JSON object used as request payload. For example, if you specify departmentId here, it will be left out:
+
+`{"departmentName": "Accounting",`
+ `"locationId": 1400,`
+ `"managerId": 103}`
+
+You could achieve the same by nullifying the **Name in Payload** field in **Data Object Attributes** panel, but then departmentId would also be ignored in GET requests which is typically not what you want. 
+Note that you should use the data object attribute names in this field, not the payload names of these attributes.
+
+Any path parameters, enclosed in curly brackets, that you used in the REST resources specified on the previous page will be pre-displayed. Using the Add button you can add additional query parameters. REST resources that perform a POST, PUT or PATCH typically do not use parameters but instead send the data as a JSON object or JSON array in the payload.In such a case you need to check the Send Serialized Data Object as Payload checkbox.
+Step9a
+The persistence runtime automatically populates the resource parameter values based on the Value Provider you choose in this wizard:
+DataObjectAttribute: Populates the parameter with the value of a data object attribute. When using this value provider, you need to set the attribute name using the drop down list in the next column. The data object whose attributes are displayed in the drop down list are determined by the usage of the resource. For example, the above resource returns the employees within a department, so it is assumed you want to select an attribute from the department data object to set the context for the employees list.
+SerializedDataObject: If the data that must be persisted should be sent through a dedicated parameter, you choose this setting. With this value provider, the other columns should remain empty.
+LiteralValue: Populates the parameter with a literal value specified in the Literal Value column.
+ELExpression: Populates the parameter with a value obtained by evaluating an EL Expression. You specify the EL Expression in the Literal Value column. You can use EL Expressions with any scope (applicationScope, pageFlowScope, viewScope, deviceScope, preferenceScope) but it is your own responsibility that the expression is valid in the execution context of the REST service call. Remember that when making transactions in offline mode, the REST service will be invoked later and the EL expression context will then be determined by the task flow and page that triggers the data synchronization.
+SearchValue: Populates the parameter with the value of the quick search value entered in the user interface. You will typically use this value provider only with the Quick Search Resource that you can define in step 8.
