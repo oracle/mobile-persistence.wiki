@@ -7,23 +7,23 @@ To start the wizard, choose _File -> New..._ from the JDeveloper menu, and then 
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/WizardLaunch.png)
 
-After clicking _Next_ on the welcome page we get a page with a security warning:
+After clicking _Next_ on the welcome page you get a page with a security warning:
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step2.png)
 
-Be aware that by running this wizard you create a mobile application that stores potentially sensitive data on the mobile device. If the device is lost or stolen, this data might fall into hands of people who might abuse it. Although all data is stored encrypted in the on-device SQLite database, you might want to exclude specific data objects, or individual attributes from on-device storage. This can be done by unchecking the _Persist_ checkbox as we will see in subsequent wizard pages.
+Be aware that by running this wizard you create a mobile application that stores potentially sensitive data on the mobile device. If the device is lost or stolen, this data might fall into hands of people who might abuse it. Although all data is stored encrypted in the on-device SQLite database, you might want to exclude specific data objects, or individual attributes from on-device storage. This can be done by unchecking the _Persist_ checkbox as you will see in subsequent wizard pages.
 
 ## Specifying the REST Connection
-On the next page we can specify the REST connection:
+On the next page you can specify the REST connection:
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step3.png)
 
-We click the plus icon and specify the name of the connection and the URL endpoint.
+Click the plus icon and specify the name of the connection and the URL endpoint.
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step3a.png)
 
-It is convenient to specify as much as possible of the REST resource URL as endpoint. In other words, the part of the URL that is the same for all resources we want to consume should be entered here. This saves you typing on subsequent wizard pages. Exception to this rule is when you specify a connection to MCS, then the URL should end with /mobile, allowing AMPA to use this connection for both custom API calls, as well as MCS platform API calls.
-Note that clicking the _Test Connection_ button typically does not work here as we specified an incomplete URL. Make sure as well that your endpoint does not end with a slash (the wizard will check this before allowing you to go to the next page). If your REST resources are secured you also need to enter the authentication information in the respective fields.
+It is convenient to specify as much as possible of the REST resource URL as endpoint. In other words, the part of the URL that is the same for all resources you want to consume should be entered here. This saves you typing on subsequent wizard pages. Exception to this rule is when you specify a connection to MCS, then the URL should end with /mobile, allowing AMPA to use this connection for both custom API calls, as well as MCS platform API calls.
+Note that clicking the _Test Connection_ button typically does not work here as you specified an incomplete URL. Make sure as well that your endpoint does not end with a slash (the wizard will check this before allowing you to go to the next page). If your REST resources are secured you also need to enter the authentication information in the respective fields.
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step3b.png)
 
@@ -31,7 +31,7 @@ If you are connecting to Oracle's Mobile Cloud Service (MCS), you should check t
 If your app needs to support dynamic MCS connections, you can also specify an EL expression in the mobile backend ID and access key fields. Note that after you authenticated against MCS, MAF will automatically inject the Authorization header in every REST call based on the user login credentials, ignoring the anonymous access key that is specified here.
 
 ## Discovering Data Objects (Entities) 
-On the next page, we have four options to discover the data objects (entities) that we want to use in our application:
+On the next page, you have four options to discover the data objects (entities) that you want to use in the application:
 
 1. Sample REST resource URL's
 
@@ -42,7 +42,7 @@ On the next page, we have four options to discover the data objects (entities) t
 4. ADF Business Components REST Describe
 
 ### 1. Using Sample REST Resource URL's
-We can specify one or more REST resources including the HTTP method (typically GET) and then the wizard will execute these sample resource(s) when we press _Next_, and parse the response payload and present candidate data objects based on the structure of the response payload. 
+You can specify one or more REST resources including the HTTP method (typically GET) and then the wizard will execute these sample resource(s) when you press _Next_, and parse the response payload and present candidate data objects based on the structure of the response payload. 
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step4a.png)
 
@@ -52,13 +52,13 @@ If specific HTTP headers are required to execute the sample REST resource, then 
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step4b.png)
 
-When you have entered path parameters enclosed in curly brackets, we will be presented with a dialog to enter sample values for these path parameters when clicking _Next_ button. In the above example, we have specified {id} as the path parameter in the employeesList resource to reference the “current” departmentId, so when we press Next the following dialog will appear:
+When you have entered path parameters enclosed in curly brackets, you will be presented with a dialog to enter sample values for these path parameters when clicking _Next_ button. In the above example, we have specified {id} as the path parameter in the employeesList resource to reference the “current” departmentId, so when pressing _Next_ the following dialog will appear:
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step4c.png)
 
-Note that we need to enter a department number from a department that actually contains employees, otherwise the employee data object will not be identified.
+Note that you need to enter a department number from a department that actually contains employees, otherwise the employee data object will not be identified.
 
-It is important to understand that the resources we specify on this page are ONLY used to identify candidate data objects that you want to create and use in your application. Later on in the wizard you can specify the exact resources that must be used for the various read and write actions. The values entered here will only be used as default values for the “Find All” resource later on in the wizard. A typical situation where you will use different resources for discovering data objects and the find-all resource, is when your find-all resource returns a small subset of the attributes. For example, you might have a find-all employee resource that only returns employeeId, firstName and lastName, the attributes that you typically will show in a list view. When the user then clicks on an employee in the list and navigates to the detail screen, the additional employee attributes will then be loaded lazily by invoking a so-called “canonical” employee REST resource that returns all attributes for the given employee. This is a common scenario to optimize performance when you are dealing with large data sets where each data object has a lot of attributes. In such a scenario, which is fully supported by this persistence extension, you should use the canonical REST resource in the Data Object Resources wizard page to ensure all employee attributes will be identified.
+It is important to understand that the resources you specify on this page are ONLY used to identify candidate data objects that you want to create and use in your application. Later on in the wizard you can specify the exact resources that must be used for the various read and write actions. The values entered here will only be used as default values for the “Find All” resource later on in the wizard. A typical situation where you will use different resources for discovering data objects and the find-all resource, is when your find-all resource returns a small subset of the attributes. For example, you might have a find-all employee resource that only returns employeeId, firstName and lastName, the attributes that you typically will show in a list view. When the user then clicks on an employee in the list and navigates to the detail screen, the additional employee attributes will then be loaded lazily by invoking a so-called “canonical” employee REST resource that returns all attributes for the given employee. This is a common scenario to optimize performance when you are dealing with large data sets where each data object has a lot of attributes. In such a scenario, which is fully supported by this persistence extension, you should use the canonical REST resource in the Data Object Resources wizard page to ensure all employee attributes will be identified.
 
 **Understanding the Flatten Nested Data Objects Option**
 
@@ -107,15 +107,15 @@ this page will show candidate data objects for the relationship link information
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step5a.png)
 
-You can simply uncheck the _Select_ checkbox for these unwanted data objects. You should modify the class names for each data object you select, so we get Java classes generated with valid, nice singular class names. 
+You can simply uncheck the _Select_ checkbox for these unwanted data objects. You should modify the class names for each data object you select, so you get Java classes generated with valid, nice singular class names. 
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step5b.png)
 
-Check the _Persist_ checkbox for each data object you want to cache the data so you can access it in offline mode. This will instruct AMPA to create a SQLite table for the data object that is populated at runtime based on the REST resources we specify later on to retrieve the data.
+Check the _Persist_ checkbox for each data object you want to cache the data so you can access it in offline mode. This will instruct AMPA to create a SQLite table for the data object that is populated at runtime based on the REST resources you specify later on to retrieve the data.
 
 **Note**: if you do not want to persist data objects for offline access, for example because you are using the MAF transport layer caching policy, you can still use AMPA for offline transactions. The transactions are stored in a separate DATA_SYNCH_ACTIONS table and synchronization is independent of the data object tables.
 
-If you have used a RAML file or ADF BC REST Describe URL, the list of candidate data objects is usually quite accurate as it is based on the metadata definitions, and will not contain "fake" data objects like the _Links_ data object we saw above.
+If you have used a RAML file or ADF BC REST Describe URL, the list of candidate data objects is usually quite accurate as it is based on the metadata definitions, and will not contain "fake" data objects like the _Link_ data object we saw above.
 
 ### Creating New Data Objects
 You can also create completely new data objects on this wizard page. For example, you can use this option for creating data objects that only live on the mobile device and are not populated through REST web services.
@@ -142,14 +142,14 @@ However, if child resources are retrieved in a separate REST call and not includ
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step7a.png)
 
 For example, in the sample Toplink/EclipseLink payload we showed before, the employees working in a department are not included in the payload that returns the department data, instead a separate REST resource must be invoked to get the employee data for a specific department. 
-In such a case, we can set-up this parent child relation manually so we can build master-detail screens in the mobile user interface. To create a one-to-many relationship like between department and its employees, we click the green plus icon and fill the accessor fields as shown below:
+In such a case, you can set-up this parent child relation manually so you can build master-detail screens in the mobile user interface. To create a one-to-many relationship like between department and its employees, click the green plus icon and fill the accessor fields as shown below:
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step7b.png)
 
-Note that the Child Accessor Resource field is prepopulated with the resource we used to identify the employee data object in step 4 of the wizard, which is the correct value in our example. We have set the Child Accessor attribute to employees, which means a `getEmployees` method will be generated in the department data object, and an employees collection will show under the department node in the data control that you can create later on. 
+Note that the Child Accessor Resource field is pre-populated with the resource you used to identify the employee data object in step 4 of the wizard, which is the correct value in our example. We have set the Child Accessor attribute to employees, which means a `getEmployees` method will be generated in the department data object, and an employees collection will show under the department node in the data control that you can create later on. 
 
 ### Specifying Attribute Mappings for Parent-Child Relations
-For each parent-child accessor, wether it is pre-filled or created manually, we need to specify attribute mappings so we can restore the one-to-many or one-to-one relationship when running in offline mode. In database terms, we need to set up a foreign key relationship between the underlying parent and child data object tables.
+For each parent-child accessor, wether it is pre-filled or created manually, you need to specify attribute mappings so AMPA can restore the one-to-many or one-to-one relationship when running in offline mode. In database terms, you need to set up a foreign key relationship between the underlying parent and child data object tables.
 
 If the child data object contains a foreign key attribute that is included in the response payload, this is easy, you just select the parent key attribute at the left and child foreign key attribute at the right and click the _Add_ button to add the attribute mapping. However, this foreign key attribute might not be present in the child data object because the payload does not include it, typically because the child data is nested within the parent payload data so there is no need to include the "foreign key" attribute as the value is inferred by the hierarchical nature of the payload.
 
@@ -189,7 +189,32 @@ The **Payload Date Format** and **Payload DateTime Format** fields can be used t
 In the **Sort Order** field you can define a comma-separated list of attribute names. You can suffix the attribute name with ” desc” to get a descending sort for the attribute. Note that the sort order specified here is the default order in the user interface. The persistence runtime code makes it easy to add UI controls to change the sort order at runtime.
 
 ##Specifying CRUD Resource Details
-In step 9 of the wizard we can specify parameters and their values for the various REST resources that we defined in step 8. The wizard provides some smart defaulting, but it is good practice to check whether these defaults also make sense in your specific situation.
+In step 9 of the wizard you can specify resource details, including query and path parameters and their values for the various REST resources that you defined in the previous page. The wizard page uses some smart defaulting, but it is good practice to check whether these defaults also make sense in your specific situation.
+
+The **Send Serialized Data Object as Payload** checkbox should usually be checked when making a PUT, POST or PATCH request. By checking this checkbox, AMPA will create a request payload with key value pairs for each data object attribute that has the **Name in Payload** property set:
+
+`{"departmentId":10,`
+ `"departmentName": "Accounting",`
+ `"locationId": 1400,`
+ `"managerId": 103}`
+
+If you check the **Send as Array** checkbox, the JSON object that holds the key-value pairs is enclosed with brackets:
+
+`[{"departmentId":10,`
+ `"departmentName": "Accounting",`
+ `"locationId": 1400,`
+ `"managerId": 103}]`
+
+In the **Attributes to Exclude** field, you can specify a comma-delimited list of attribute names that should not be serialized into the JSON object used as request payload. For example, if you specify departmentId here, it will be left out:
+
+`{"departmentName": "Accounting",`
+ `"locationId": 1400,`
+ `"managerId": 103}`
+
+You could achieve the same by nullifying the **Name in Payload** field in **Data Object Attributes** panel, but then departmentId would also be ignored in GET requests which is typically not what you want. 
+Note that you should use the data object attribute names in this field, not the payload names of these attributes.
+
+
 
 Step9
 Any path parameters, enclosed in curly brackets, that you used in the REST resources specified on the previous page will be pre-displayed. Using the Add button you can add additional query parameters. REST resources that perform a POST, PUT or PATCH typically do not use parameters but instead send the data as a JSON object or JSON array in the payload.In such a case you need to check the Send Serialized Data Object as Payload checkbox.
