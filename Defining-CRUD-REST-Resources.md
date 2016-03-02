@@ -1,5 +1,7 @@
 In step 8 of the wizard page we can define the REST resources and associated HTTP methods that should be used for the various read and write actions. 
+
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step8.png)
+
 When using a RAML file or ADF BC REST Describe to discover data objects, this page is typically pre-filled with resources based on REST best-practice conventions: a POST resource is typically used for creating a resource, a PUT or PATCH resource for updating/merging, and a DELETE resource for deleting a resource. If you have used sample resource URLs to discover your data objects, the **Find All Resource** is defaulted to this sample resource. 
 
 The **Quick Search Resource** is useful for large data sets. For a large data set you typically do not want to execute a Find All Resource that brings in all instances, as this might cause your device to go out of memory. In such a situation you define a quick search facility in the user interface that will bring in only the instances that match the search criterium. When your data set is not that big, and you use the Find All Resource to get all instances at once, you can execute a quick search filter directly against the on-device SQLite database which is very fast as no web service needs to be invoked.
