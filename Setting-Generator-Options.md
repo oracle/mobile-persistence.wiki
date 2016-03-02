@@ -1,0 +1,4 @@
+On this last wizard page you can define the Java packages in which the data object classes and service classes will be generated. If you run the wizard again using the same data object names, for example because payload structures have changed, you can configure whether existing Java classes should be overridden. Note that any custom code that you added to a class will be lost when you regenerate the class. The Overwrite Service Object Classes checkbox is unchecked by default because the service class typically does not need to change when payload structures change, and this is also the class that most likely contains custom code that you added after generation.
+When clicking Finish the wizard generator log shows all the files that have been generated:
+GeneratorLog
+We can inspect the generated files by opening them through the navigator window
