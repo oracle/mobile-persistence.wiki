@@ -1,4 +1,3 @@
-#Launching the Wizard
 To start the wizard, choose _File -> New..._ from the JDeveloper menu, and then select the _Mobile Application Framework_ category under _Business Tier_. Note that this category and the associated wizard options only show up once you have installed the AMPA extension in JDeveloper.
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/WizardLaunch.png)
