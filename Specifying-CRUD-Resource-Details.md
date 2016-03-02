@@ -2,7 +2,7 @@ In step 9 of the wizard you can specify resource details, including query and pa
 
 To understand all the options in this page, we have to distinguish between GET (read) and non-GET (write) resources as some fields only apply to one type of resource, or have a different meaning depending on the type of resource. 
 
-##Specifying GET Resource Details
+##Specifying GET (Read) Resource Details
 If you check the **Delete Local Rows** checkbox and the GET resource is used as **Find All Resource**, then all rows in the table created for the corresponding data object (entity) will be removed just before the REST call is executed. This is useful to ensure that any obsolete rows that are no longer included in the GET response payload do not remain visible in the mobile app just because that data was downloaded before.
 If you check the **Delete Local Rows** checkbox and the GET resource was defined in **Parent-Child Accessor** dialog to retrieve child data objects, then all those child rows will be removed just before the REST call is executed.
 
@@ -34,7 +34,7 @@ The **Payload Row Element Name** field can be used to instruct AMPA how to find 
 
 you would set the **Payload Row Element Name** to `department`. If you have to traverse a deeper nested object tree to get to the actual JSON object that AMPA should parse, you can use the dot notation in this field, like this: `departmentTopObject.department`
 
-##Specifying non-GET Resource Details
+##Specifying non-GET (Write) Resource Details
 The **Send Serialized Data Object as Payload** checkbox should usually be checked when making a PUT, POST or PATCH request. It might be checked with DELETE action as well, depending on how the delete is implemented at the server side.
 By checking this checkbox, AMPA will create a request payload with key value pairs for each data object attribute that has the **Name in Payload** property set:
 
@@ -58,6 +58,17 @@ In the **Attributes to Exclude** field, you can specify a comma-delimited list o
 
 You could achieve the same by nullifying the **Name in Payload** field in **Data Object Attributes** panel, but then departmentId would also be ignored in GET requests which is typically not what you want. 
 Note that you should use the data object attribute names in this field, not the payload names of these attributes.
+
+The **Payload Row Element Name** can be used to instruct AMPA to nest the actual JSON object with key-value paits inside another object. For example, if the request payload should look like this:
+
+`{"department":{"departmentId":10,`
+ `"departmentName": "Accounting",`
+ `"locationId": 1400,`
+ `"managerId": 103}}
+
+then you should set the **Payload Row Element Name** to `department`.
+
+If your request payload requires payload attribute names that are different from the GET (read) resource, you cannot specify these write-specific payload attribute names here. You then need to create your own remote persistence manager that subclasses the RestJSONPersistenceManager and override method `getPayloadKeyValuePairs`. You can register your custom remote persistence manager on the next page of the wizard, or register it later, see [[Modifying Persistence Mappings]].
 
 ##Specifying Query and Path Parameters
 Any path parameters, enclosed in curly brackets, that you used in the REST resources specified on the previous page will be pre-displayed. Using the Add button you can add additional query parameters. REST resources that perform a POST, PUT or PATCH typically do not use parameters but instead send the data as a JSON object or JSON array in the payload.In such a case you need to check the Send Serialized Data Object as Payload checkbox.
