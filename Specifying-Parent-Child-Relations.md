@@ -21,3 +21,5 @@ Clicking the _Add_ button will add a `departmentDepartmentId` attribute to the e
 Although this attribute is not included in the REST payload when querying the employee details for a department, the persistence runtime code will populate this attribute (and underlying column value) based on the department instance for which the employee details are retrieved.
 
 The name of this parent-populated attribute is the name of the data object suffixed with the selected parent attribute name. To get clean attribute names it is better to change these attribute names. In the example above, we can do this by clicking the _Back_ button, select the department data object and rename the `departmentDepartmentId` attribute to `departmentId`.
+
+[[Next|Defining CRUD REST Resources]]
