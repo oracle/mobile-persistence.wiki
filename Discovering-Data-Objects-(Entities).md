@@ -64,3 +64,5 @@ Oracle ADF Business Components allow you to publish a REST API that works on top
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/Step4f.png)
 
 When executing such a _/describe_ URL, a set of metadata describing the REST resources is returned. When using this option, the AMPA wizard wil inspect this metadata and pre-fill the data objects and REST resource panels later on in this wizard.
+
+[[Next|Selecting Data Objects]]
