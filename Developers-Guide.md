@@ -12,7 +12,7 @@
       * [[Specifying CRUD Resource Details]] 
       * [[Setting Runtime Options]] 
       * [[Setting Generator Options]] 
-   * [[Changing Persistence Mappings ]] 
+   * [[Modifying Persistence Mappings ]] 
    * [[Generation of Primary Key Values]] 
    * [[Accessing the SQLite DB]] 
    * [[Using Filtered Entity Lists]] 
