@@ -25,8 +25,7 @@ This overloaded method returns a filtered list of entities. There are various wa
 
 This is a "quick search" method, it will return all employees where at least one of the String attributes (firstName, lastName, emailAddress, etc) starts with "king" (case insensitive). This translates to use of the SQL LIKE operator where the search value is suffixed with %. 
 
-`List<String> searchAttrs = new ArrayList<String>();`
-`searchAttrs.add("firstName");`
+`List<String> searchAttrs = new ArrayList<String>();``searchAttrs.add("firstName");`
 `searchAttrs.add("lastName");`
 `List<Employee> emps = pm.find(Employee.class,"king",searchAttrs);`
 
