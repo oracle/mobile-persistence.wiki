@@ -32,8 +32,46 @@ This is a "quick search" method, it will return all employees where at least one
 
 This is also a "quick search" method which allows you to specify the search attributes, it will return all employees where at least one of the attributes passed in as list in the 3rd argument starts with "king" (case insensitive). 
 
+`Map<String,String> searchAttrs = new HashMap<String,String>();`
+`searchAttrs.put("firstName","Steven");`
+`searchAttrs.put("lastName","King");`
+`List<Employee> emps = pm.find(Employee.class,searchAttrs);`
 
+This is a search method which allows you to specify separate values for each attribute you want to search on, it will return all employees where the firstName equals "Steven" and the lastName equals "King". The query is case sensitive. 
 
+###findByKey
+This method returns one entity based on its primary key:
+
+`Department dep = (Department) pm.findByKey(Department.class, new Object[]{10});`
+
+This will first check the entity cache, and the department with id 10 does not exist in the cache, it will query the database. If you do not want to check the cache, you add a third boolean argument `checkEntityCache`:
+
+`Department dep = (Department) pm.findByKey(Department.class, new Object[]{10}, false);`
+
+###insertEntity
+Use this method to insert a row for a new entity instance:
+
+pm.insertEntity(department, true);
+
+If the second `doCommit` argument is true, the row will be auto-committed. If you set it to false, you need to call pm.commit() later on. If the primary key value of the entity is not yet set and in the [[Runtime Options|Setting Runtime Options]] panel you have checked the **Generate Primary Key** checkbox, then AMPA will set the primary key attribute for you.
+
+###updateEntity
+Use this method to update a row that corresponds to an existing entity instance:
+
+pm.updateEntity(department, true);
+
+If the second `doCommit` argument is true, the row will be auto-committed. If you set it to false, you need to call pm.commit() later on.
+
+###removeEntity
+Use this method to delete a row that corresponds to an existing entity instance:
+
+pm.removeEntity(department, true);
+
+If the second `doCommit` argument is true, the row will be auto-committed. If you set it to false, you need to call pm.commit() later on.
+
+##Using SQL
+
+Using SQL 
 
 
   
