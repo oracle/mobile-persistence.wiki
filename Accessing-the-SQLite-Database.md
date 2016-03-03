@@ -30,10 +30,6 @@ This is a "quick search" method, it will return all employees where at least one
 `searchAttrs.add("lastName");`
 `List<Employee> emps = pm.find(Employee.class,"king",searchAttrs);`
 
-> aap
-> noot
-> mies
-
 This is also a "quick search" method which allows you to specify the search attributes, it will return all employees where at least one of the attributes passed in as list in the 3rd argument starts with "king" (case insensitive). 
 
 
