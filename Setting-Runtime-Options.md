@@ -11,3 +11,4 @@ In this page you can set options that determine how AMPA works at runtime.
 * **Remote Persistence Manager**: You can use this field to register your own remote persistence manager sub-class. This is useful if you want to override/extend the default behavior of the AMPA remote persistence manager. 
 * **Local Persistence Manager**: You can use this field to register your own local persistence manager sub-class. This is useful if you want to override/extend the default behavior of the AMPA local persistence manager. 
 
+[[Setting Generator Options|Next]] 
