@@ -89,7 +89,7 @@ When AMPA runtime executes the REST resource, it automatically populates the res
 * **SerializedDataObject**: If the data that must be persisted should be sent through a query parameter rather than in the request body, you choose this setting. With this value provider, the other columns should remain empty.
 * **LiteralValue**: Populates the parameter with a literal value specified in the **Value** column.
 * **ELExpression**: Populates the parameter with a value obtained by evaluating an EL Expression. You specify the EL Expression in the **Value** column. You can use EL Expressions with any scope (applicationScope, pageFlowScope, viewScope, deviceScope, preferenceScope) but it is your own responsibility that the expression is valid in the execution context of the REST service call. Remember that when making transactions in offline mode, the REST service will be invoked later and the EL expression context will then be determined by the task flow and page that triggers the data synchronization.
-* SearchValue: Populates the parameter with the value of the quick search value entered in the user interface. You will typically use this value provider only with the **Quick Search Resource** that you can define in step 8.
+* **SearchValue**: Populates the parameter with the value of the quick search value entered in the user interface. You will typically use this value provider only with the **Quick Search Resource** that you can define in step 8.
 
 ##Adding HTTP Header Parameters
 The HTTP headers that you specified in **Discover data Objects** wizard page are by default applied to all resource that you have specified. If you want to remove such a header and/or add another header specific for one resource you can do this by clicking the Set Headers button
