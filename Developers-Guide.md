@@ -14,7 +14,7 @@
       * [[Setting Generator Options]] 
    * [[Modifying Persistence Mappings ]] 
    * [[Accessing the SQLite Database]] 
-   * [[Handling of Primary Key Values]] 
+   * [[Understanding the Use of Entity Primary Key]] 
    * [[Using Filtered Entity Lists]] 
    * [[Adding Custom REST Calls]] 
    * [[Executing Logic After REST Call is Made]] 
