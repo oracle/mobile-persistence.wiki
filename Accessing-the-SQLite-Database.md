@@ -51,21 +51,21 @@ This will first check the entity cache, and the department with id 10 does not e
 ###insertEntity
 Use this method to insert a row for a new entity instance:
 
-pm.insertEntity(department, true);
+`pm.insertEntity(department, true);`
 
 If the second `doCommit` argument is true, the row will be auto-committed. If you set it to false, you need to call pm.commit() later on. If the primary key value of the entity is not yet set and in the [[Runtime Options|Setting Runtime Options]] panel you have checked the **Generate Primary Key** checkbox, then AMPA will set the primary key attribute for you.
 
 ###updateEntity
 Use this method to update a row that corresponds to an existing entity instance:
 
-pm.updateEntity(department, true);
+`pm.updateEntity(department, true);`
 
 If the second `doCommit` argument is true, the row will be auto-committed. If you set it to false, you need to call pm.commit() later on.
 
 ###removeEntity
 Use this method to delete a row that corresponds to an existing entity instance:
 
-pm.removeEntity(department, true);
+`pm.removeEntity(department, true);`
 
 If the second `doCommit` argument is true, the row will be auto-committed. If you set it to false, you need to call pm.commit() later on.
 
