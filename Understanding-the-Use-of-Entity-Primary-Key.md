@@ -10,7 +10,7 @@ To retrieve an entity from either the cache or the DB if it is not yet cached, y
 
 The primary key can be a composite key consisting of multiple attributes/columns. This is why the `key` argument in the above methods takes an object array.
 
-If the primary key is a single numeric or date attribute, you can have AMPA auto-generate a primary key for you by checking the **Generate Primary Key** checkbox in the [[Runtime Options|Setting Runtime Options]] panel of the wizard.
+If the primary key is a single numeric attribute, you can have AMPA auto-generate a primary key for you by checking the **Generate Primary Key** checkbox in the [[Runtime Options|Setting Runtime Options]] panel of the wizard.
 AMPA will query the SQLite DB for the current maximum value and increment this value with 1 when the insertEntity method on the DBPersistenceManager is called, either by the framework, or by your custom code.
 
 You can also generate a primary key yourself, by using the following method:
