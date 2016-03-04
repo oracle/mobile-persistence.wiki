@@ -78,8 +78,48 @@ Use this method to delete all rows in the table that maps to the entity class pa
 
 If the above entity-based API does not provide an option to execute the SQL statement you need, you can specify custom SQL statements. We distinguish between SQL SELECT and SQL DML statements
 
-##Using SQL SELECT Statements
-If the result of your SELECT statement needs to be converted to an entity or entity list, you should code like this:
+###Using SQL SELECT Statements
+If the result of your SELECT statement needs to be converted to an entity or entity list, you should use code like this:
+
+`DBPersistenceManager pm = new DBPersistenceManager();`
+`ClassMappingDescriptor descriptor = ClassMappingDescriptor.getInstance(Dealer.class);`
+`StringBuffer sql = pm.getSqlSelectFromPart(descriptor);`
+`sql.append(" WHERE SALES_ACCOUNT_ID not in (SELECT DEALER_ID FROM PRIORITY_ASSIGNMENT WHERE PRIORITY_ID=" +`
+           `priority.getId() + ")");`
+`sql = pm.constructOrderByClause(sql, descriptor);`
+`ResultSet set = pm.executeSqlSelect(sql.toString(), null);`
+`List<Dealer> dealerList = pm.createEntitiesFromResultSet(set, descriptor.getAttributeMappingsDirect());`
+
+Since the result must be converted to an entity list, the SELECT clause should include all the columns, and the FROM clause should use the table name that corresponds to the entity. By using `getSqlSelectFromPart` convenience method, the SELECT and FROM clause will be automatically created for you using the entity class descriptor from persistence-mapping.xml. 
+You can then append your custom WHERE clause to the SQL statement. You can also append your custom ORDER BY clause, or, if you just want to use the default order by as registered with the entity class descriptor you can use the convenience method `constructOrderByClause` as in the example above.
+Once you have constructed your SQL SELECT statement, you can execute it using method `executeSqlSelect` which returns a JDBC RowSet object. You then convert the JDBC RowSet to an entity list using method `createEntitiesFromResultSet`.
+
+For all SQL SELECT results that cannot be converted to an entity list, you can define the whole SQL statement, and also process the JDBC RowSet. Here is an example of an aggregate query:
+
+`DBPersistenceManager pm = new DBPersistenceManager();`
+`String sql = "SELECT AVG(SALARY) FROM EMPLOYEE";`
+`ResultSet set = pm.executeSqlSelect(sql, null);`
+`try {`
+  `set.first();`
+  `int averageSalary = set.getInt(1);`
+`} catch (SQLException e) {`
+  `sLog.severe("Error executing SQL statement: "+e.getLocalizedMessage());`
+`}`
+
+###Using SQL DML Statements
+For single-row insert, update or delete you will typically use the entity-based API as described above. However, if you want to insert, update or delete multiple rows at once, you can use the `executeSqlDml` method. Here is an example where we increase the salary of all clerks with 10%:
+
+`DBPersistenceManager pm = new DBPersistenceManager();`
+`String sql = "UPDATE EMPLOYEE SET SALARY = SALARY * 1.1 WHERE JOB_ID='CLERK'";`
+`pm.executeSqlDml(sql, null, true);`
+
+If the third `doCommit` argument is true, the batch update will be auto-committed. If you set it to false, you need to call pm.commit() later on.
+
+
+
+
+
+
 
  
 
