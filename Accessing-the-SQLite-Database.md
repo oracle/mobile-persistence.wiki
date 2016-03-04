@@ -69,9 +69,18 @@ Use this method to delete a row that corresponds to an existing entity instance:
 
 If the second `doCommit` argument is true, the row will be auto-committed. If you set it to false, you need to call pm.commit() later on.
 
+###deleteAllRows
+Use this method to delete all rows in the table that maps to the entity class passed in:
+
+`pm.deleteAllRows(Department.class);`
+
 ##Using SQL
 
-Using SQL 
+If the above entity-based API does not provide an option to execute the SQL statement you need, you can specify custom SQL statements. We distinguish between SQL SELECT and SQL DML statements
 
+##Using SQL SELECT Statements
+If the result of your SELECT statement needs to be converted to an entity or entity list, you should code like this:
+
+ 
 
   
