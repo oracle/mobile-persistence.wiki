@@ -37,4 +37,5 @@
 * [[Testing, Debugging and TroubleShooting]]
    * [[Inspecting Web Service Calls]] 
    * [[Changing AMPA Log Levels]] 
+   * [[Adding Log Statements to Custom Code]] 
    * [[Useful Debugging Breakpoints]] 
