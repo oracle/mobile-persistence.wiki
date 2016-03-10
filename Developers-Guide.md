@@ -17,7 +17,7 @@
    * [[Understanding the Use of Entity Primary Key]] 
    * [[Using Filtered Entity Lists]] 
    * [[Adding Custom REST Calls]] 
-   * [[Executing Custom Logic After REST Call is Made]] 
+   * [[Executing Custom Logic After CRUD REST Call is Made]] 
    * [[Understanding AMPA Data Synchronization]] 
    * [[Refreshing the UI with Data Changes]] 
 * [[Creating the User Interface]]
