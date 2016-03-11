@@ -18,7 +18,7 @@
    * [[Using Filtered Entity Lists]] 
    * [[Adding Custom REST Calls]] 
    * [[Executing Custom Logic After CRUD REST Call is Made]] 
-   * [[Understanding AMPA Data Synchronization]] 
+   * [[Understanding AMPA Offline Transactions and Synchronization]] 
    * [[Refreshing the UI with Data Changes]] 
 * [[Creating the User Interface]]
    * [[Using the MAF User Interface Generator]] 
