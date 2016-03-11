@@ -3,13 +3,97 @@ AMPA allows you to make transactions in offline mode. A transaction in this cont
 This is how this works: if you invoke the `save[EntityName]` or `remove[EntityName]` method, or a [[Custom REST Call method|Adding Custom REST Calls]] on your entity service class, then AMPA will first check whether there is a corresponding REST resource that should be called for this. If there isn't then it is simple: the transaction will only be executed against the on-device SQLite database if applicable.
 
 If there is a REST resource that should be called, AMPA creates a so-called _data sync action_. This data sync action holds the type of transaction that should be executed (Insert, Update, Remove or a Custom action) and all data of the entity instance for which the transaction should be executed.
-If the device is online, AMPA will directly start a synchronization action, which causes the REST call to be executed. If the device is offline, and offline transactions are enabled for this data object in the [[Runtime Options| Setting Runtime Options]] panel, then the data sync action is registered and stored as a pending sync action. AMPA will synchronize it later when the device is online again, see below for more info on when AMPA performs this synchronization.
+If the device is online, AMPA will directly start a synchronization action, which causes the REST call to be executed. If the device is offline, and offline transactions are enabled for this data object in the [[Runtime Options| Setting Runtime Options]] panel, then the data sync action is registered and stored as a pending sync action. AMPA will synchronize it later when the device is online again, and AMPA will preserve the exact sequence in which the transactions are made while synchronizing. See below for more info on when the AMPA data synchronization is triggered.
 
 If offline transactions are disabled, AMPA will throw an exception "Device is offline" and nothing will happen. You typically should prevent this exception by disabling the user interface controls that trigger a transaction when the device is in offline mode, since you chose to disable offline transactions.
 
 ##Understanding How Pending Sync Actions Are Stored
-If a data sync action cannot be synchronized because the device is offline, it is stored in a separate DB table in the SQLite database, the PENDING_SYNCH_ACTIONS table. In other words, the table corresponding to the entity of the data sync action is NOT used to store this information, this table always reflects the latest state, regardless of any pending data sync actions, this is because the transaction is always executed against the local database. For example, if you deleted a department in offline mode, this row is no longer present in the DEPARTMENTS table. The associated data sync action to remove the row remotely using the corresponding REST call when the device is online again is stored in the PENDING_SYNCH_ACTIONS table. This way, the local SQLIte data always reflect the latest transactions performed by the end user, regardless of whether the REST calls has been made already.
+If a data sync action cannot be synchronized because the device is offline, it is stored in a separate DB table in the SQLite database, the PENDING_SYNCH_ACTIONS table. In other words, the table corresponding to the entity of the data sync action (for example DEPARTMENTS table) is NOT used to store this information.
+For example, if you deleted a department in offline mode, this row is no longer present in the DEPARTMENTS table. The associated data sync action to remove the row remotely using the corresponding REST call when the device is online again is stored in the PENDING_SYNCH_ACTIONS table. This way, the local SQLite table data always reflect the latest transactions performed by the end user, regardless of whether the REST calls has been executed already.
  
-##Understanding How Pending Data Sync Actions Are Synchronized
+##Understanding When Pending Data Sync Actions Are Synchronized
+When the device is online, and the application makes a REST call, then AMPA will **always** automatically synchronize any pending sync actions first. It doesn't matter what type of REST call it is, it can be a read (GET) request, or a write.
+This automatic synchronization ensures that if a REST call is made, the REST call will never return obsolete data, any pending changes on your device are sent first to the server.
+If the device just got online again, and no REST calls are made yet, then you can also explicitly invoke the data synchronization by calling the `synchronize` method in an entity service class. (This method is actually defined in the `EntityCRUDService` superclass). Note that it doesn't matter on which service class you invoke the `synchronize` method, it will process all pending sync action of all entities (data objects).
 
-##What Happens with 
+So, as you will understand from the above explanation, AMPA will NOT automatically start the data synchronization when the device goes online again. The reason for this is simple: Oracle MAF does not provide a Java hook when this "go-online" event happens. However, you could create this hook yourself: using the [Cordova network plugin](https://github.com/apache/cordova-plugin-network-information) you can set up a JavaScript callback handler which in turn can call your Java class where you can trigger AMPA data synchronization using the following statement:
+
+      new DataSynchService().synchronize(true);
+
+Note that this plugin is pre-installed with Oracle MAF.
+
+### Switching Off Automatic Data Synchronization
+It is possible to switch off automatic data synchronization and have the user explicitly start a synchronization action.
+However, we do not recommend this as it can lead to stale data shown in your application. Here is a use case that would result in stale data:
+* The user is online and gets the latest list of departments when starting the app
+* The user modifies the name of department 10 in offline mode
+* The user removes department 20 in offline mode
+* The user create a new department 280 in offline mode
+* The user leaves the app
+* The user starts the app again in online mode and the latest list of departments is retrieved from the server while the 3 pending sync actions are not yet processed
+* The user will now see the old department name of department 10 
+* The user will now see department 20 again although he already removed it
+* If checkbox **Delete Local Rows** was checked for the **Find All Resource** for department data object, then the new department 280 that he created has disappeared again.
+
+Only when the user manually starts the synchronization action, will he see the latest data again including the changes he made in offline mode once he refreshes the department list again with latest data from the server (through a UI control or by restarting the app). Needless to say that this will lead to a confusing user experience. 
+
+So, as a rule of thumb, you should only switch off automatic data synchronization for entities (data objects) that do not have GET REST calls specified that might override the latest "offline-only" data.
+
+If you still want to switch off automatic data synchronization after having read the above, then here are the steps to do so:
+* Create a new abstract Java class that extends the AMPA `EntityCRUDService` class. 
+* Override method `synchronize` and comment out the call to `super.synchronize`, this method will do just nothing
+* Have all your entity service classes extend from the subclass you just created, instead of directly subclassing `EntityCRUDService`
+  
+To explicitly trigger data synchronization, you can use the following statement:
+
+      new DataSynchService().synchronize(true);
+
+The boolean argument determines whether the synchronization happens in the background (value=true) or in the foreground (value=false).
+
+##What Happens When a Data Sync Action Fails to Synchronize
+When AMPA tries to synchronize pending sync actions by calling the corresponding REST resource, the REST call may return an error response for various reasons, for example, the server might be down, or some server-side business rule is violated. If this happens, AMPA will keep the data sync action, and will update it with the timestamp of the last synchronization attempt, as well as the latest synchronization error. It will then continue with the next data sync action in the list. So, when one data sync action fails, the other ones are still processed.  
+When a new synchronization cycle is started, AMPA will retry to synchronize the previously failing data sync actions again. In theory, this can go on forever, there is no maximum number of retries.
+
+AMPA deliberately applies this simple approach to failed sync actions. The reason is that the synchronization requirements of every mobile app are different, and AMPA cannot predict how the failed sync action should be handled. Maybe it should be removed automatically after x number of tries, maybe you want to inform the user of this removal, maybe the action to take depends on the error message returned by the server, maybe it should be removed after a fixed number of days, maybe you want to leave it to the user of your mobile app to remove failed sync actions, etc.
+
+###Adding Custom Logic to Handle Failed Sync Actions
+Once you have determined your policy for failed data sync actions, you might want to implement this policy in Java code. 
+Here are the steps to do this:
+* Create a Java class that extends from [DataSynchManager](https://htmlpreview.github.io/?https://raw.githubusercontent.com/oracle/mobile-persistence/development/Projects/Framework/Runtime/javadoc/oracle/ateam/sample/mobile/v2/persistence/service/DataSynchManager.html).
+* Override method `dataSynchFinished`, this method has two arguments: a list of succeeded sync actions and a list of failed sync actions.
+* Add the Java code you need to implement your synchronization policy to this method. Here is a very simple example that informs the user of the number of successful and failed sync actions:
+
+    package application.model.service;
+    
+    import java.util.List;    
+    import oracle.adfmf.framework.exception.AdfException;
+    import oracle.ateam.sample.mobile.util.MessageUtils;
+    import oracle.ateam.sample.mobile.v2.persistence.service.DataSynchAction;
+    import oracle.ateam.sample.mobile.v2.persistence.service.DataSynchManager;
+    
+    public class MyDataSynchManager extends DataSynchManager {
+    
+      public DataSynchManager() {
+        super();
+      }
+    
+      @Override
+      protected void dataSynchFinished(List<DataSynchAction> succeededDataSynchActions,
+                                       List<DataSynchAction> failedDataSynchActions)  {
+        int ok = succeededDataSynchActions.size();
+        int fails = failedDataSynchActions.size();
+        int total = ok + fails;
+        MessageUtils.handleMessage(AdfException.INFO,
+           total + " data synch actions completed. Successful: " + ok + ", Failed: " + fails);
+      }
+    
+    }
+
+* To instruct AMPA to use your own `MyDataSynchManager` subclass, you register this class in `mobile-persistence-config.properties`, which you can find nn the META-INF folder of the `ApplicationController` project
+
+    
+    datasync.manager.class=application.model.service.MyDataSynchManager
+
+ 
+
+##How AMPA Handles Data Synchronization Conflicts
