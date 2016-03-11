@@ -61,9 +61,11 @@ Once you have determined your policy for failed data sync actions, you might wan
 Here are the steps to do this:
 * Create a Java class that extends from [DataSynchManager](https://htmlpreview.github.io/?https://raw.githubusercontent.com/oracle/mobile-persistence/development/Projects/Framework/Runtime/javadoc/oracle/ateam/sample/mobile/v2/persistence/service/DataSynchManager.html).
 * Override method `dataSynchFinished`, this method has two arguments: a list of succeeded sync actions and a list of failed sync actions.
-* Add the Java code you need to implement your synchronization policy to this method. Here is a very simple example that informs the user of the number of successful and failed sync actions:
+* Add the Java code you need to implement your synchronization policy to this method. Here is a very simple example that informs the user about the number of successful and failed sync actions:
 
-    package application.model.service;
+.
+
+     package application.model.service;
     
     import java.util.List;    
     import oracle.adfmf.framework.exception.AdfException;
@@ -89,11 +91,19 @@ Here are the steps to do this:
     
     }
 
-* To instruct AMPA to use your own `MyDataSynchManager` subclass, you register this class in `mobile-persistence-config.properties`, which you can find nn the META-INF folder of the `ApplicationController` project
+* To instruct AMPA to use your own `MyDataSynchManager` subclass, you register this class in `mobile-persistence-config.properties`, which you can find in the `META-INF` folder of the `ApplicationController` project:    
 
-    
-    datasync.manager.class=application.model.service.MyDataSynchManager
-
- 
+    `datasync.manager.class=application.model.service.MyDataSynchManager`
 
 ##How AMPA Handles Data Synchronization Conflicts
+Let's first clarify what we mean with synchronization conflicts. Data synchronization conflicts can occur when one device synchronizes transactions made before in offline mode while in the meantime the same data has been updated by somebody else. This "somebody else" might be another user using the same mobile app, but it also might be a user using a web application or legacy application that support transactions on the same data set.
+Let's say we updated the name of department 10 in offline mode, then somebody else changed the name of that same department (or some other attribute of department) before our offline transaction was synchronized. Our transaction is now based on stale data, when we made the change we were not aware of the changes made in the meantime by this other person. What should happen? Well, actually this question is not relevant at all: there is no way AMPA can detect such a conflict in the first place, so no reason to bother about how such conflict should be handled!
+
+So, AMPA will always synchronize the data sync action, regardless of whether it is now based on stale data. To make AMPA look a bit smarter, we could say that AMPA implements a policy of "_Last One Wins_" when it comes to data synchronization conflicts.
+
+Now, while this hopefully makes sense to you, you are probably not satisfied with this solution, and right so. 
+If you are building a mobile app where there is indeed a chance that multiple users work on the same data, then you need to identify and solve data synchronization conflicts at the _server side_.
+
+It is actually best to implement these data synchronization policies in the core of your backed systems. And quite likely, you already have taken precautions to prevent updates based on stale data as is pretty common in transactional multi-user systems.
+
+
