@@ -37,7 +37,7 @@ To refresh the user interface in a form layout where only one entity instance is
       getPropertyChangeSupport().firePropertyChange("name", oldValue, name);;
     }
 
-### Sending Change Events in a Background Thread
+### Sending Data Change Events in a Background Thread
 When sending data change events in a background thread, you need to flush these data change events to the UI layer by calling `AdfmfJavaUtilities.flushDataChangeEvent`. Furthermore, MAF requires you to use the MafExecutorService to prevent deadlocks when sending change events in a background thread. The `execute` method of MafExecutorService accepts a runnable as argument and you can use a Java 8 lambda expression to pass in the code:
 
     public void setName(String name) {
