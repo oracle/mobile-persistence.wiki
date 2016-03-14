@@ -1,4 +1,4 @@
-Oracle MAF uses the concept of data change events to notify the user interface when the underlying data structure has changed. There are two types of change events supported:
+Oracle MAF uses the concept of [data change events](http://docs.oracle.com/middleware/maf222/mobile/develop-maf/GUID-40365F8F-B643-4770-BEF9-2A336E8BBB71.htm#ADFMF730) to notify the user interface when the underlying data structure has changed. There are two types of change events supported:
 * [PropertyChangeSupport](http://docs.oracle.com/middleware/maf222/mobile/api-ref/oracle/adfmf/java/beans/PropertyChangeSupport.html)
 * [ProviderChangeSupport](http://docs.oracle.com/middleware/maf222/mobile/api-ref/oracle/adfmf/java/beans/ProviderChangeSupport.html)
 
