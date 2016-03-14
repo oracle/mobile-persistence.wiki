@@ -28,6 +28,45 @@ You can learn a few things from this:
 * If you rename the generated method `getDepartment` to the more appropriate plural name `getDepartments`, you also need to change the method `getEntityListName` to return "`departments`" instead of "`department`", otherwise the standard AMPA UI refresh code will no longer work. 
 * If you have added your own getter list methods to the entity service class to provide multiple filtered views on your set of entity instances, you can override method `setEntityList` to ensure your filtered lists are also refreshed in the user interface when a REST call has been completed. See section [[Using Filtered Entity Lists]] for more information on how to do this.
  
+To refresh the user interface in a form layout where only one entity instance is displayed, you need to use property change events as provider change events only refresh list views. While each entity includes the `PropertyChangeSupport` instance to send a property change event as explained above, the generated setter methods in your entity instances do not send change events by default. You are free to add this code yourself, as long as you use the `getPropertyChangeSupport()` method:
+
+    public void setName(String name)
+    {
+      String oldValue = this.name;
+      this.name = name;
+      getPropertyChangeSupport().firePropertyChange("name", oldValue, name);;
+    }
+
+### Sending Change Events in a Background Thread
+When sending data change events in a background thread, you need to flush these data change events to the UI layer by calling `AdfmfJavaUtilities.flushDataChangeEvent`. Furthermore, MAF requires you to use the MafExecutorService to prevent deadlocks when sending change events in a background thread. The `execute` method of MafExecutorService accepts a runnable as argument and you can use a Java 8 lambda expression to pass in the code:
+
+    public void setName(String name) {
+      String oldValue = this.name;
+      this.name = name;
+      if (AdfmfJavaUtilities.isBackgroundThread()) {
+        MafExecutorService.execute(() ->
+           {
+             getPropertyChangeSupport().firePropertyChange("name", oldValue, name);
+             AdfmfJavaUtilities.flushDataChangeEvent();                     
+             
+           });        
+      }
+      else {
+        getPropertyChangeSupport().firePropertyChange("name", oldValue, name);        
+      }
+    }
+
+Instead of writing all this code for each attribute you want to refresh, you can also use a convenience method `refreshUI` provided by AMPA to send property change events. This method is available on the entity and takes a list of attributes for which you want to send data change events:
+
+          List<String> attrs = new ArrayList<String>();
+          attrs.add("name");
+          attrs.add("managerId");
+          refreshUI(attrs);
+
+The `refreshUI` method takes care of using the `MafExecutorService` and flush the data change events when running in a background thread. 
+
+
+
 
 
 
