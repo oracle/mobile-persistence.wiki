@@ -103,7 +103,10 @@ So, AMPA will always synchronize the data sync action, regardless of whether it 
 
 Now, while this hopefully makes sense to you, you are probably not satisfied with this solution, and right so. 
 If you are building a mobile app where there is indeed a chance that multiple users work on the same data, then you need to identify and solve data synchronization conflicts at the _server side_.
+And with _server side_ we mean the layer in your architecture that is "hit" by all your front-end applications that work on the same data set. If you have a multi-channel solution with a mobile app, a web application and some back office application that all use and manipulate the same data, then you should implement the data synchronization policies in the core of your back office system that stores the transactions. 
 
-It is actually best to implement these data synchronization policies in the core of your backed systems. And quite likely, you already have taken precautions to prevent updates based on stale data as is pretty common in transactional multi-user systems.
+Most likely, your backend systems already have a mechanism in place to prevent updates based on stale data as is pretty common in transactional multi-user systems. A commmon technique for this is optimistic locking, also known as [optimistic concurrency control](https://en.wikipedia.org/wiki/Optimistic_concurrency_control):
 
+**Optimistic Locking** is a strategy where you read a record, take note of a version number (other methods to do this involve dates, timestamps or checksums/hashes) and check that the version hasn't changed before you write the record back.
 
+This technique can easily be extended to your mobile application, you need to include the record change indicator attribute (like version number or timestamp) in the payload when reading the data from your backend, and also include it when writing data back. The backend system is then responsible for accepting or refusing the transaction based on the value of the record change indicator. If the transaction is refused, you can handle the error response anyway you like, as described in the above section Adding Custom Logic to Handle Failed Sync Actions.  
