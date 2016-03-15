@@ -22,7 +22,7 @@
    * [[Refreshing the UI with Data Changes]] 
 * [[Creating the User Interface]]
    * [[Using the MAF User Interface Generator]] 
-   * [[Building a CRUD Application]] 
+   * [[Using the Entity Service Data Control]] 
    * [[Viewing Pending Data Sync Actions]] 
    * [[Setting Default Values]] 
    * [[Programmatic Access to Entity CRUD Services]] 
