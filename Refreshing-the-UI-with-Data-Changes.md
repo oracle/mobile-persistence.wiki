@@ -37,6 +37,8 @@ To refresh the user interface in a form layout where only one entity instance is
       getPropertyChangeSupport().firePropertyChange("name", oldValue, name);;
     }
 
+If you want to refresh all properties (attributes) of an entity instance, you can also use the AMPA convenience method `EntityUtils.refreshEntity` which takes an entity instance as its only argument.
+
 ### Sending Data Change Events in a Background Thread
 When sending data change events in a background thread, you need to flush these data change events to the UI layer by calling `AdfmfJavaUtilities.flushDataChangeEvent`. Furthermore, MAF requires you to use the MafExecutorService to prevent deadlocks when sending change events in a background thread. The `execute` method of MafExecutorService accepts a runnable as argument and you can use a Java 8 lambda expression to pass in the code:
 
