@@ -20,7 +20,7 @@
    * [[Executing Custom Logic After CRUD REST Call is Made]] 
    * [[Understanding Offline Transactions and Synchronization]] 
    * [[Refreshing the UI with Data Changes]] 
-* [[Creating the User Interface]]
+* Creating the User Interface
    * [[Using the MAF User Interface Generator]] 
    * [[Building a CRUD Application]] 
    * [[Viewing Pending Data Sync Actions]] 
