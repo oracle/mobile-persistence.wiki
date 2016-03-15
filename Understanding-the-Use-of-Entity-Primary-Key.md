@@ -25,3 +25,8 @@ The primary key value that you must create or generate for new entity instances 
 _If the REST call that inserts the entity returns the entity with the new server-derived values in the response, then AMPA will automatically update the temporary primary key with the server-derived key. It will delete the database row with the temporary primary key and insert a new row with the server-derived key, and it will update the entity cache as well._
 
 So, to benefit from this AMPA feature you should make sure that the **Create Resource** endpoint does return the full entity in the response. 
+
+##SQLite Auto-Increment Functionality
+SQLite also provides a facility to [auto-increment the primary key](https://www.sqlite.org/autoinc.html).
+However, as explained above, AMPA uses the primary key to identify the instance in the entity cache, and to update existing rows in SQLite when the latest data are fetched from the server. So, it is better to specify the primary key using one or more attributes that are included in the payload coming from the remote server, and not use the auto-increment functionality. 
+For entities where no existing entity instances are retrieved from the server, in other words, there is no GET resource called to load data into SQLite, it is fine to the SQLite auto-increment functionality.
