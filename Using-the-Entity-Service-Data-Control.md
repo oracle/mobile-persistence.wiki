@@ -86,7 +86,7 @@ You can use the standard **Create** operation underneath a collection element to
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/DCCreate.png)
 
-When the **Create** operation is executed, the new entity instance will automatically become the current row in the associated iterator binding and as a result your form layout will show empty fields. Furthermore, Oracle MAF will automatically call the `add[EntityName]` method in the entity service class if present. AMPA auto-generates this method for you, and you can add custom logic to it, for example to set some default values:
+When the **Create** operation is executed, the new entity instance will automatically become the current row in the associated iterator binding and as a result your form layout will show empty fields. Furthermore, Oracle MAF will automatically call the `add[EntityName]` method in the entity service class. AMPA has auto-generated this method for you, and you can add custom logic to it, for example to set some default values:
 
     public void addDepartment(int index, Department department)
     {
@@ -100,7 +100,7 @@ You can use the standard **Delete** operation underneath a collection element to
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/DCDelete.png)
 
-When the **Delete** operation is executed, Oracle MAF will automatically call the `remove[EntityName]` method in the entity service class if present. AMPA auto-generates this method for you including code to call the REST **Delete Resource** as specified in the [[Runtime Options|Setting Runtime Options]] panel, and it will remove the underlying row from the SQLite database. You can also add custom logic to it, for example to delete associated child rows:
+When the **Delete** operation is executed, Oracle MAF will automatically call the `remove[EntityName]` method in the entity service class. AMPA has auto-generated this method for you including code to call the REST **Delete Resource** as specified in the [[Runtime Options|Setting Runtime Options]] panel, and code to remove the underlying row from the SQLite database. You can also add custom logic to it, for example to delete associated child rows:
 
     public void removeDepartment(Department department)
     {
