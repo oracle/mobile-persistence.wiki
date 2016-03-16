@@ -24,7 +24,6 @@
    * [[Using the MAF User Interface Generator]] 
    * [[Using the Entity Service Data Control]] 
    * [[Viewing Pending Data Sync Actions]] 
-   * [[Setting Default Values]] 
    * [[Getting Programmatic Access to Entity CRUD Services]] 
    * [[Forcing Offline Mode]] 
    * [[Using a Visual Indicator for Running Background Tasks]] 
