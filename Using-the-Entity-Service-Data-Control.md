@@ -118,12 +118,18 @@ You can use the save[entityName] method to save an entity instance.
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/DCSave.png)
 
+When you drag and drop the save[entityName] method, you need to provide an EL expression for the entity instance argument that is passed into the method. The expression can be constructed using the EL builder by expanding the appropriate iterator binding, and selecting the `currentRow.dataProvider` element as shown below:
+
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/DataProviderEL.png)
+
 AMPA will save the entity both locally in SQLite database, and it will call the **Create Resource** , **Update Resource** or **Merge Resource** depending on the entity new state and the configurations made in the [[CRUD Rest Resources|Defining CRUD REST Resources]] panel.
 
 ##Cancelling Entity Changes
 You can use the reset[entityName] method to undo changes made to an entity instance that is not yet saved.
 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/DCReset.png)
+
+When you drag and drop the reset[entityName] method, you need to provide an EL expression for the entity instance argument that is passed into the method. See the previous section on saving an entity instance for instructions.
 
 To undo the changes, AMPA will query the row from the SQLite database and re-apply the column values to the entity instance and refresh the user interface.
 To undo the creation of a new entity instance and remove the instance from the list again, it is best to use the **Delete** operation. The reset will only work on a new entity instance if the primary key value is already set.
@@ -153,4 +159,3 @@ Or you can use it to conditionally execute a reset for an existing entity, or a 
                          rendered="#{!bindings.isNewEntity.inputValue}" id="cb1"/>
       <amx:commandButton actionListener="#{bindings.DeleteDepartment.execute}" text="Cancel" action="__back"
                          rendered="#{bindings.isNewEntity.inputValue}" id="cb2"/>
-
