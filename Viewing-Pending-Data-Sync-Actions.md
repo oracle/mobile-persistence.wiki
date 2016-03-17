@@ -21,7 +21,7 @@ Here are the steps to do so:
 * Open the `maf-application.xml` overview editor 
 * Click on the **Feature References** tab.
 * Click on the green plus icon and select `oracle.ateam.sample.mobile.datasynch` from the **Feature ID** dropdown list.
-![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/AddDataSyncfeatureRef.png)
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/AddDataSyncFeatureRef.png)
 If you now restart the app, you can navigate to the data sync feature that you just added. 
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/ViewPendingSyncActions.png)
 Clicking on one of the pending sync action rows shows a popup with the details of the sync action.
@@ -38,4 +38,4 @@ To build your own user interface to view pending sync actions you can create a d
 
 The `DataSynchService` data control now appears in your data control palette, allowing you to drag and drop the dataSynchActions collection element on any page you like.
 
-![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/DataSyncDC.png)
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/DataSynchDC.png)
