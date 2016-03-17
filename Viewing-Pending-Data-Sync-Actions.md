@@ -10,7 +10,7 @@ However, you will typically not expose this feature in a production app because 
 ##Using the Data Sync Feature Archive
 The reusable feature archive is very convenient during development, you can add it to your application very quickly.
 Here are the steps to do so:
-* In JDeveloper go to **Application** menu, and then choose **Application Properties...**
+* In JDeveloper go to **Application** menu, and then choose **Application Properties...**. 
 * Click on **Libraries and Classpath** option in the **Application Properties** dialog that shows up
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/ApplicationProperties.png)
 * Click on **Add JAR/Directory...** button
