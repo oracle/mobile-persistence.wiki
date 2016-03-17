@@ -8,7 +8,7 @@ AMPA provides you with two ways two view the currently pending sync actions:
 However, you will typically not expose this feature in a production app because the look and feel does not align with the look and feel of your own features.
 
 ##Using the Data Sync Feature Archive
-The reusable feature archive is very convenient during development, within 2 minutes you can add it to your application.
+The reusable feature archive is very convenient during development, you can add it to your application very quickly.
 Here are the steps to do so:
 * In JDeveloper go to **Application** menu, and then choose **Application Properties...**
 * Click on **Libraries and Classpath** option in the **Application Properties** dialog that shows up
