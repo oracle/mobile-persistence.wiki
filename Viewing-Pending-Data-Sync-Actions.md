@@ -5,7 +5,10 @@ AMPA provides you with two ways two view the currently pending sync actions:
 * A reusable feature archive that you can add to your application
 * A data sync service class that you can use to create a data control to build your own user interface to view pending sync actions
 
-However, you will typically not expose this feature in a production app because the look and feel does not align with the look and feel of your own features.
+AMPA also provides two EL expressions you can use to show a visual indicator when there are pending sync actions:
+
+    #{applicationScope.ampa_hasDataSyncActions}
+    #{applicationScope.ampa_dataSyncActionsCount}
 
 ##Using the Data Sync Feature Archive
 The reusable feature archive is very convenient during development, you can add it to your application very quickly.
