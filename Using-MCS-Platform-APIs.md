@@ -18,6 +18,7 @@ If your app needs to support dynamic MCS connections, you can also specify an EL
 Here is a sample code snippet to dynamically set the MCS connection URL based on a user preference:
 
     String mcsHost = (String)AdfmfJavaUtilities.evaluateELExpression("#{preferenceScope.application.connection.host}");
+    AdfmfJavaUtilities.clearSecurityConfigOverrides("MCS");
     AdfmfJavaUtilities.overrideConnectionProperty("MCS", "restconnection", "url", mcsHost+"/mobile");
 
 You will typically include this code in your application lifecylelistener `start()` method.
