@@ -32,7 +32,7 @@
       * [[Sending MCS Analytics Events]] 
       * [[Accessing Files in MCS Storage Collection]] 
       * [[Registering Device for Push Notifications]] 
-      * [[Authenticating Against MCS]] 
+      * [[Accessing Mobile Users]] 
 * [[Testing, Debugging and TroubleShooting]]
    * [[Inspecting Web Service Calls]] 
    * [[Changing AMPA Log Levels]] 
