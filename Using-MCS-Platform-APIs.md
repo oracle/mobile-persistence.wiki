@@ -2,6 +2,7 @@ AMPA has extensive support for the following Oracle MCS platform API's:
 * [[Analytics Events|Sending MCS Analytics Events]]
 * [[Storage Collections|Accessing Files in MCS Storage Collection]] 
 * [[Push Notifications|Registering Device for Push Notifications]] 
+* [[Accessing Mobile Users]]
 
 To be able to use this AMPA MCS functionality, you should check the **MCS Connection** checkbox and fill in the mobile backend ID and (anonymous) access key in the [[REST Connection|Specifying the REST Connection]] panel of the wizard.
 After completing the wizard, this information is then stored in `mobile-persistence-config.properties` where you can modify it if needed:
