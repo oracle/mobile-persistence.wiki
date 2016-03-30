@@ -35,7 +35,7 @@ To build your own user interface to view pending sync actions you can create a d
 * In the **New Gallery** dialog, click on **Data Controls** under **Business Tier**.
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/NewBeanDC.png)
 * The **Bean Data Control** is already selected, just click **OK**.
-* In step 1 of the Create Bean Data Control wizard, you should select the AMPA DataSynchService class as shown below. The name of the data controll will change automatically when you select this class.
+* In step 1 of the Create Bean Data Control wizard, you should select the AMPA DataSynchService class as shown below. The name of the data control will change automatically when you select this class.
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/CreateDataSyncDC.png)
 * Click **Next** and then **Finish**
 
