@@ -28,3 +28,8 @@ Custom events are powerful because you can add custom properties that allow you 
 If you create a system or custom event it is not sent immediately to MCS. The events are batched up and sent together when you call `AnalyticsService.getInstance().endSession()`. If you want to flush the events to MCS before calling endSession, you can do so by calling `AnalyticsService.getInstance().sendAnalyticsEvents()`.
 
 If you are executing the `endSession` or `sendAnalyticsEvents` in offline mode, the analytics events will be registered as a pending sync action, just like the transactions that you perform on your own entities. See section [[Understanding Offline Transactions and Synchronization]] for more info.
+
+##Adding Location Information to Events
+By default, AMPA does not include latitude and longitude of the current device location in the context information of each event. To add this information, you set `analytics.use.location` property in `mobile-persistence-config.properties` to true:
+
+    analytics.use.location=true 
