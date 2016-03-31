@@ -122,9 +122,7 @@ We start with adding an image property of type StorageObject to the `Employee.ja
         StorageObjectService sos = new StorageObjectService(false, false);
         picture = sos.findOrCreateStorageObject("HR", "EmpImg" + getId());
         picture.setDownloadCallback(() -> {
-            List<String> attrs = new ArrayList<String>();
-            attrs.add("picture");
-            refreshUI(attrs);
+            refreshUI(Arrays.asList(new String[]{"picture"}));
           });
         picture.getDownloadIfNeededInBackground();
       }
@@ -204,6 +202,10 @@ To remove an employee picture, you can add a `removePicture` method to the Emplo
       StorageObjectService sos = new StorageObjectService();
       StorageObject so = sos.findOrCreateStorageObject("HR", "EmpImg" + getId());
       sos.removeStorageObject(so);
+      // get new "empty" storageObject and refresh UI       
+      so = sos.findOrCreateStorageObject("HR", "EmpImg" + getId());
+      setPicture(so);
+      refreshUI(Arrays.asList(new String[]{"picture"}));
     }
 
 The `removeStorageObject` method deletes the storage object row in the SQLite database, removes the file from the file system and calls MCS to remove the file from the MCS collection.
