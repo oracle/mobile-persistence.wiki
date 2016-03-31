@@ -31,6 +31,8 @@
    * [[Using MCS Platform APIs]] 
       * [[Sending MCS Analytics Events]] 
       * [[Accessing Files in MCS Storage Collection]] 
+        * [[Using the StorageObjectService Bean Data Control]]
+        * [[Working with Storage Objects in Java Code]]
       * [[Registering Device for Push Notifications]] 
       * [[Accessing Mobile Users]] 
 * [[Testing, Debugging and TroubleShooting]]
