@@ -40,5 +40,5 @@
    * [[Changing AMPA Log Levels]] 
    * [[Adding Log Statements to Custom Code]] 
    * [[Debugging AMPA Source Code]] 
-   * [[Using a SQLite browser Tool]] 
+   * [[Using a SQLite Browser Tool]] 
 * [[Preparing for Production Deployment]]
