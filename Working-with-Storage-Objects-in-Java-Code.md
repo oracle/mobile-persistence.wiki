@@ -45,7 +45,7 @@ When we navigate to the department for the first time, you will see a slight del
 
 By default, an error message will be shown when an employee doesn't have a picture yet in MCS, because the REST call will result in a 404 Not Found response:
 
-![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/StorageObjectNotFound.png)
+![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/StorageObjectNotFoundError.png)
 
 This can easily be avoided by setting the **showWebServiceInvocationErrors** property in `persistence-mapping.xml` to `false` for the `StorageObject` descriptor:
 
@@ -58,7 +58,7 @@ This can easily be avoided by setting the **showWebServiceInvocationErrors** pro
                       showWebServiceInvocationErrors="false"
                       autoQuery="false" enableOfflineTransactions="true"/>
 
-To upload a new employee picture, we create an **Add Picture** link to the employee form page. This link should call a managed bean method that use standard Oracle MAF code to take a picture using the camera, or select a picture from the camera roll:
+To upload a new employee picture, we add a `commandLink` to the employee form page. This link should call a managed bean method that use standard Oracle MAF code to take a picture using the camera, or select a picture from the camera roll:
 
     public void takePicture(ActionEvent actionEvent) {
       DeviceManager device = DeviceManagerFactory.getDeviceManager();
