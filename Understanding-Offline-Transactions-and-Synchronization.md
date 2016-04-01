@@ -50,6 +50,23 @@ To explicitly trigger data synchronization, you can use the following statement:
 
 The boolean argument determines whether the synchronization happens in the background (value=true) or in the foreground (value=false).
 
+##How AMPA Handles Data Synchronization Conflicts
+Let's first clarify what we mean with synchronization conflicts. Data synchronization conflicts can occur when one device synchronizes transactions made before in offline mode while in the meantime the same data has been updated by somebody else. This "somebody else" might be another user using the same mobile app, but it also might be a user using a web application or legacy application that support transactions on the same data set.
+Let's say we updated the name of department 10 in offline mode, then somebody else changed the name of that same department (or some other attribute of department) before our offline transaction was synchronized. Our transaction is now based on stale data, when we made the change we were not aware of the changes made in the meantime by this other person. What should happen? Well, actually this question is not relevant at all: there is no way AMPA can detect such a conflict in the first place, so no reason to bother about how such conflict should be handled!
+
+So, AMPA will always try to synchronize the data sync action, regardless of whether it is now based on stale data. 
+
+Now, while this hopefully makes sense to you, you are probably not satisfied with this solution, and right so. 
+If you are building a mobile app where there is indeed a chance that multiple users work on the same data, then you need to identify and solve data synchronization conflicts at the _server side_.
+And with _server side_ we mean the layer in your architecture that is "hit" by all your front-end applications that work on the same data set. For example, If you have a multi-channel solution with a mobile app, a web application and some back office application that all use and manipulate the same data, then you should implement the data synchronization policies in your [system of record](https://en.wikipedia.org/wiki/System_of_record) that stores the transactions. 
+Implementing data synchronization policies in a mobile backend layer that is not used by all front-end applications would not be safe, as transactions made by front-end apps that do not use this layer would become "invisible" and could lead to concurrent updates that should have been prevented. The only way to make this scenario safe is to have the mobile backend first retrieve the latest data from the system of record so it can check whether the transaction it is about to send through is based on stale data or not.
+
+However, most likely your system of record already has a mechanism in place to prevent updates based on stale data, so there is no need to implement data synchronization policies in the mobile backend layer. A common technique used in transactional multi-user systems is optimistic locking, also known as [optimistic concurrency control](https://en.wikipedia.org/wiki/Optimistic_concurrency_control):
+
+_**Optimistic Locking** is a strategy where you read a record, take note of a version number (other methods to do this involve dates, timestamps or checksums/hashes) and check that the version hasn't changed before you write the record back._
+
+This technique can easily be extended to your mobile application, you need to include the record change indicator attribute (like version number or timestamp) in the payload when reading the data from your system of record, and also include it when writing data back. The system of record is then responsible for accepting or refusing the transaction based on the value of the record change indicator. If the transaction is refused, you can handle the error response anyway you like, as described in the section below [Adding Custom Logic to Handle Failed Sync Actions](#adding-custom-logic-to-handle-failed-sync-actions).
+
 ##What Happens When a Data Sync Action Fails to Synchronize
 When AMPA tries to synchronize pending sync actions by calling the corresponding REST resource, the REST call may return an error response for various reasons, for example, the server might be down, or some server-side business rule is violated. If this happens, AMPA will keep the data sync action, and will update it with the timestamp of the last synchronization attempt, as well as the latest synchronization error. It will then continue with the next data sync action in the list. So, when one data sync action fails, the other ones are still processed.  
 When a new synchronization cycle is started, AMPA will retry to synchronize the previously failing data sync actions again. In theory, this can go on forever, there is no maximum number of retries.
@@ -94,20 +111,3 @@ Here are the steps to do this:
 * To instruct AMPA to use your own `MyDataSynchManager` subclass, you register this class in `mobile-persistence-config.properties`, which you can find in the `META-INF` folder of the `ApplicationController` project:    
 
     `datasync.manager.class=application.model.service.MyDataSynchManager`
-
-##How AMPA Handles Data Synchronization Conflicts
-Let's first clarify what we mean with synchronization conflicts. Data synchronization conflicts can occur when one device synchronizes transactions made before in offline mode while in the meantime the same data has been updated by somebody else. This "somebody else" might be another user using the same mobile app, but it also might be a user using a web application or legacy application that support transactions on the same data set.
-Let's say we updated the name of department 10 in offline mode, then somebody else changed the name of that same department (or some other attribute of department) before our offline transaction was synchronized. Our transaction is now based on stale data, when we made the change we were not aware of the changes made in the meantime by this other person. What should happen? Well, actually this question is not relevant at all: there is no way AMPA can detect such a conflict in the first place, so no reason to bother about how such conflict should be handled!
-
-So, AMPA will always try to synchronize the data sync action, regardless of whether it is now based on stale data. 
-
-Now, while this hopefully makes sense to you, you are probably not satisfied with this solution, and right so. 
-If you are building a mobile app where there is indeed a chance that multiple users work on the same data, then you need to identify and solve data synchronization conflicts at the _server side_.
-And with _server side_ we mean the layer in your architecture that is "hit" by all your front-end applications that work on the same data set. For example, If you have a multi-channel solution with a mobile app, a web application and some back office application that all use and manipulate the same data, then you should implement the data synchronization policies in your [system of record](https://en.wikipedia.org/wiki/System_of_record) that stores the transactions. 
-Implementing data synchronization policies in a mobile backend layer that is not used by all front-end applications would not be safe, as transactions made by front-end apps that do not use this layer would become "invisible" and could lead to concurrent updates that should have been prevented. The only way to make this scenario safe is to have the mobile backend first retrieve the latest data from the system of record so it can check whether the transaction it is about to send through is based on stale data or not.
-
-However, most likely your system of record already has a mechanism in place to prevent updates based on stale data, so there is no need to implement data synchronization policies in the mobile backend layer. A common technique used in transactional multi-user systems is optimistic locking, also known as [optimistic concurrency control](https://en.wikipedia.org/wiki/Optimistic_concurrency_control):
-
-_**Optimistic Locking** is a strategy where you read a record, take note of a version number (other methods to do this involve dates, timestamps or checksums/hashes) and check that the version hasn't changed before you write the record back._
-
-This technique can easily be extended to your mobile application, you need to include the record change indicator attribute (like version number or timestamp) in the payload when reading the data from your system of record, and also include it when writing data back. The system of record is then responsible for accepting or refusing the transaction based on the value of the record change indicator. If the transaction is refused, you can handle the error response anyway you like, as described in the above section [Adding Custom Logic to Handle Failed Sync Actions](#adding-custom-logic-to-handle-failed-sync-actions).
