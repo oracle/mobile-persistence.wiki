@@ -39,5 +39,5 @@
    * [[Inspecting Web Service Calls]] 
    * [[Changing AMPA Log Levels]] 
    * [[Adding Log Statements to Custom Code]] 
-   * [[Useful Debugging Breakpoints]] 
+   * [[Debugging AMPA Source Code]] 
 * [[Preparing for Production Deployment]]
