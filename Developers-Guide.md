@@ -41,4 +41,5 @@
    * [[Changing AMPA Log Levels]] 
    * [[Adding Log Statements to Custom Code]] 
    * [[Debugging AMPA Source Code]] 
+   * [[Viewing Data in SQLite Database]] 
 * [[Preparing for Production Deployment]]
