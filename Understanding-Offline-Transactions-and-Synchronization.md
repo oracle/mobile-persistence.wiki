@@ -50,7 +50,7 @@ To explicitly trigger data synchronization, you can use the following statement:
 
 The boolean argument determines whether the synchronization happens in the background (value=true) or in the foreground (value=false).
 
-##How AMPA Handles Data Synchronization Conflicts
+##Handling of Data Synchronization Conflicts
 Let's first clarify what we mean with synchronization conflicts. Data synchronization conflicts can occur when one device synchronizes transactions made before in offline mode while in the meantime the same data has been updated by somebody else. This "somebody else" might be another user using the same mobile app, but it also might be a user using a web application or legacy application that support transactions on the same data set.
 Let's say we updated the name of department 10 in offline mode, then somebody else changed the name of that same department (or some other attribute of department) before our offline transaction was synchronized. Our transaction is now based on stale data, when we made the change we were not aware of the changes made in the meantime by this other person. What should happen? Well, actually this question is not relevant at all: there is no way AMPA can detect such a conflict in the first place, so no reason to bother about how such conflict should be handled!
 
