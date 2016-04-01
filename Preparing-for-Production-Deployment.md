@@ -14,3 +14,6 @@ By default, AMPA logs every REST call in the SQLite database, so you can easily 
 You typically do not want to expose you mobile users to low-level error messages returned by the server. To prevent display of these errors, you should set property **showWebServiceInvocationErrors** to false on every crudServiceClass element in persistence-mapping.xml:
 
 Alternatively, you can use the [[Runtime Options|Setting Runtime Options]] panel in the [[Edit Persistence Mapping|Modifying Persistence Mappings]] wizard to change this property for each data object.
+
+###Preventing Excessive Log Messages
+During development you might have changed log levels to INFO or even FINEST. To prevent excessive logging change all log levels to SEVERE in `logging.properties` file.
