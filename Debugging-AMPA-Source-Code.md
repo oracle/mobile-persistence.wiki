@@ -9,6 +9,9 @@ You can type in the beginning of a class name, and/or use a sequence of uppercas
  
 Your generated entity service classes all extend from `EntityCRUDService` class, so if you have no clue where to start debugging, it is a good idea to start putting some breakpoint in one of the CRUD related methods in this class, like `findAll`, `insertEntity`, `updateEntity`, `removeEntity` etc. You can the use the "Step Into" button to step into methods of other classes used in these methods. Typically, this will lead you to the `DBPersistenceManager` class for debugging actions against the SQLite database, or a remote persistence manager class to debug REST calls and processing of response payloads. The remote persistence managers have a deep inheritance tree as explained in section [[Understanding the AMPA Runtime Persistence Architecture | RuntimeArchitecture]]. 
 
-Here is an overview of the classes and methods that are typically useful for setting breakpoints:
-* EntityCRUDService: `findAll`, `insertEntity`, `updateEntity`, `removeEntity`
-* DBPersistenceManager: while there are many methods in this class, all SQL statements are executed wihtin only two methods: 
+Here is an overview of the classes and methods that are typically useful for setting initial breakpoints:
+* EntityCRUDService: `findAll`, `insertEntity`, `updateEntity`, `removeEntity`.
+* DBPersistenceManager: while there are many methods in this class, all SQL statements are executed within only two methods `executeSqlSelect` and `executeSqlDml`.
+* RestPersistenceManager: Method `invokeRestService(String connectionName, String requestType, String requestUri, String payload,Map<String,String> headerParamMap, int retryLimit, boolean secured)` handles all REST calls.
+* RestJSONPersistenceManager: Method `findAndProcessPayloadElements` transform a JSON object from a REST response into an entity instance. Method `getSerializedDataObject` contains the logic to transform an entity instance into JSON object key-value pairs typically used for POST and PUT REST calls.
+* AbstractRemotePersistenceManager: the `createOrUpdateEntityInstance` method contains the logic that merges the entity instance created from response payload with existing entity instances if applicable.
