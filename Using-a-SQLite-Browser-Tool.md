@@ -8,7 +8,11 @@ AMPA makes this easy for you, if you [[change the AMPA log level|Changing AMPA L
 You can then open this file in your favorite SQLite browser tool:
 ![](https://raw.githubusercontent.com/oracle/mobile-persistence/doc/doc/images/SQLiteBrowser.png)
 
-Note that on a Mac you might need to copy the file first to a visible folder before you can select it in your browser tool. The `Library` folder in the user directory of a Mac is a hidden folder. To view hidden folders in the Finder, you can follow [these steps](http://ianlunn.co.uk/articles/quickly-showhide-hidden-files-mac-os-x-mavericks/), or just use the `Go -> Go to Folder` menu in the Finder.
+Note that for these tools to work, the database should not be encrypted. Encryption of the database is configured in the `mobile-persistence-config.properties` file: 
+
+    db.encryption=false
+
+On a Mac, you might need to copy the file first to a visible folder before you can select it in your browser tool. The `Library` folder in the user directory of a Mac is a hidden folder. To view hidden folders in the Finder, you can follow [these steps](http://ianlunn.co.uk/articles/quickly-showhide-hidden-files-mac-os-x-mavericks/), or just use the `Go -> Go to Folder` menu in the Finder.
 
  
 
