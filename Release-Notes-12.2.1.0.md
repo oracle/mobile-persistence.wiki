@@ -3,7 +3,7 @@ Release: 12.2.1.0.68
 March 2016
 
 ## Compatibility
-This release has been tested with Oracle MAF releases 2.3 It will NOT work with earlier MAF releases.
+This release has been tested with Oracle MAF releases 2.3.0 and 2.3.0.1. It will NOT work with earlier MAF releases.
 For compatibility of Oracle MAF with Android, iOS, XCode and Windows versions, check the [Oracle Mobile Application Framework Certification Matrix](http://www.oracle.com/technetwork/developer-tools/maf/documentation/maf230certmatrix-2952859.html). 
 
 ## Main New Features
